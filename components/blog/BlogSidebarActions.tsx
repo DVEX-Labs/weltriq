@@ -92,7 +92,7 @@ export function BlogSidebarActions({
     if (headings.length === 0) return null;
 
     return (
-      <div className="lg:hidden mb-6 rounded-2xl bg-brand-white border border-brand-navy/10 shadow-xs overflow-hidden">
+      <div className="lg:hidden mb-6 rounded-2xl bg-slate-50/90 border border-slate-200/90 overflow-hidden">
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
@@ -136,8 +136,8 @@ export function BlogSidebarActions({
     <aside className="hidden lg:block lg:sticky lg:top-28 space-y-5">
       {/* 1. Table of Contents */}
       {headings.length > 0 && (
-        <div className="rounded-2xl bg-brand-white border border-brand-navy/10 p-5 shadow-xs space-y-3.5">
-          <div className="flex items-center gap-2 pb-2.5 border-b border-brand-navy/8">
+        <div className="rounded-2xl bg-slate-50/85 border border-slate-200/90 p-5 space-y-3.5">
+          <div className="flex items-center gap-2 pb-2.5 border-b border-slate-200">
             <List className="w-4 h-4 text-brand-navy stroke-[2.2]" />
             <h3 className="text-xs font-display uppercase tracking-wider font-bold text-brand-navy">
               In This Article
@@ -156,8 +156,8 @@ export function BlogSidebarActions({
                     h.level === 3 ? "pl-5" : ""
                   } ${
                     isActive
-                      ? "border-brand-yellow bg-brand-island-spice font-bold text-brand-navy"
-                      : "border-transparent text-brand-navy/65 hover:text-brand-navy hover:bg-gray-50"
+                      ? "border-brand-yellow bg-brand-white font-bold text-brand-navy shadow-2xs"
+                      : "border-transparent text-brand-navy/65 hover:text-brand-navy hover:bg-brand-white/60"
                   }`}
                 >
                   {h.text}
@@ -169,7 +169,7 @@ export function BlogSidebarActions({
       )}
 
       {/* 2. Share Article Card */}
-      <div className="rounded-2xl bg-brand-white border border-brand-navy/10 p-5 shadow-xs space-y-3">
+      <div className="rounded-2xl bg-slate-50/85 border border-slate-200/90 p-5 space-y-3">
         <div className="flex items-center gap-2">
           <Share2 className="w-4 h-4 text-brand-navy stroke-[2.2]" />
           <h3 className="text-xs font-display uppercase tracking-wider font-bold text-brand-navy">
@@ -298,7 +298,7 @@ export function BlogBottomCta({
       </div>
 
       {/* Desktop 3-Column Trust Strip (reinforces the sticky right inspection card without repeating it) */}
-      <div className="hidden lg:block rounded-2xl bg-brand-white border border-brand-navy/10 p-6 sm:p-7 shadow-xs space-y-5">
+      <div className="hidden lg:block rounded-2xl bg-slate-50/85 border border-slate-200/90 p-6 sm:p-7 space-y-5">
         <div className="flex items-center justify-between gap-4">
           <div className="inline-flex items-center gap-2 text-xs font-display uppercase tracking-widest font-bold text-brand-navy">
             <ShieldCheck className="w-4 h-4 text-brand-yellow shrink-0" />
@@ -313,7 +313,7 @@ export function BlogBottomCta({
           </Link>
         </div>
 
-        <div className="grid grid-cols-3 gap-4 pt-4 border-t border-brand-navy/10">
+        <div className="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200">
           {[
             {
               step: "01",
@@ -336,7 +336,7 @@ export function BlogBottomCta({
           ].map(({ step, icon: Icon, title, desc }) => (
             <div
               key={step}
-              className="rounded-xl bg-brand-island-spice/70 border border-brand-navy/8 p-4 space-y-2"
+              className="rounded-xl bg-brand-white border border-slate-200/80 p-4 space-y-2 shadow-2xs"
             >
               <div className="flex items-center justify-between">
                 <span className="w-8 h-8 rounded-lg bg-brand-yellow/25 text-brand-navy border border-brand-yellow/40 flex items-center justify-center">

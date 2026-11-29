@@ -62,7 +62,7 @@ export function BlogArticleBody({ content, className = "" }: BlogArticleBodyProp
             return (
               <blockquote
                 key={idx}
-                className="border-l-4 border-brand-yellow pl-5 pr-4 py-4 my-6 italic text-brand-navy/90 bg-brand-island-spice rounded-r-2xl border-y border-r border-brand-navy/8 font-sans shadow-2xs"
+                className="border-l-4 border-brand-yellow pl-5 pr-4 py-4 my-6 italic text-brand-navy/90 bg-slate-50/90 rounded-r-2xl border-y border-r border-slate-200 font-sans"
               >
                 {renderInline(block.text)}
               </blockquote>
@@ -110,7 +110,7 @@ export function BlogArticleBody({ content, className = "" }: BlogArticleBodyProp
                   />
                 </div>
                 {block.alt && (
-                  <figcaption className="text-center text-xs text-brand-navy/65 px-4 py-3 italic bg-brand-island-spice/60 border-t border-brand-navy/8">
+                  <figcaption className="text-center text-xs text-brand-navy/65 px-4 py-3 italic bg-slate-50 border-t border-slate-200/80">
                     {block.alt}
                   </figcaption>
                 )}

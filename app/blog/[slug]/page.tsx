@@ -142,46 +142,46 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
 
   return (
-    <main className="w-full bg-brand-island-spice/40">
+    <main className="w-full bg-brand-white">
       {/* Structured Data Script */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Article Hero Header */}
+      {/* Article Hero Header (Brand Cream Theme) */}
       <section
-        className={`bg-brand-navy text-brand-white pt-10 sm:pt-12 md:pt-14 relative overflow-hidden ${
+        className={`bg-brand-island-spice text-brand-navy border-b border-brand-navy/10 pt-10 sm:pt-12 md:pt-14 relative overflow-hidden ${
           article.coverImage ? "pb-20 sm:pb-24 md:pb-28" : "pb-14 md:pb-16"
         }`}
       >
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] pointer-events-none" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#0c153308_1px,transparent_1px),linear-gradient(to_bottom,#0c153308_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] pointer-events-none" />
 
         <Container className="relative z-10 max-w-6xl mx-auto">
           {/* Back link & breadcrumbs */}
-          <div className="flex items-center justify-between gap-4 text-xs font-display uppercase tracking-wider text-brand-white/75 mb-7 pb-4 border-b border-brand-white/10">
+          <div className="flex items-center justify-between gap-4 text-xs font-display uppercase tracking-wider text-brand-navy/75 mb-7 pb-4 border-b border-brand-navy/10">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 hover:text-brand-yellow transition-colors"
+              className="inline-flex items-center gap-2 hover:text-brand-navy transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to all articles</span>
             </Link>
             <nav
               aria-label="Breadcrumb"
-              className="hidden sm:flex items-center gap-2 text-brand-white/55 text-[11px]"
+              className="hidden sm:flex items-center gap-2 text-brand-navy/55 text-[11px]"
             >
-              <Link href="/" className="hover:text-brand-white transition-colors">
+              <Link href="/" className="hover:text-brand-navy transition-colors">
                 Home
               </Link>
               <span>/</span>
-              <Link href="/blog" className="hover:text-brand-white transition-colors">
+              <Link href="/blog" className="hover:text-brand-navy transition-colors">
                 Blog
               </Link>
               <span>/</span>
               <Link
                 href={`/blog?category=${encodeURIComponent(article.category)}`}
-                className="text-brand-yellow hover:underline truncate max-w-[180px]"
+                className="text-brand-navy hover:underline truncate max-w-[180px]"
               >
                 {article.category}
               </Link>
@@ -200,31 +200,31 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
             </div>
 
             {/* H1 Article Title */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.35rem] font-display uppercase leading-[1.05] tracking-tight text-brand-white text-balance mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.35rem] font-display uppercase leading-[1.05] tracking-tight text-brand-navy text-balance mb-6">
               {article.title}
             </h1>
 
             {/* Metadata Row */}
-            <div className="flex flex-wrap items-center gap-y-3 gap-x-6 text-xs sm:text-sm text-brand-white/80 font-sans pt-4 border-t border-brand-white/10">
+            <div className="flex flex-wrap items-center gap-y-3 gap-x-6 text-xs sm:text-sm text-brand-navy/75 font-sans pt-4 border-t border-brand-navy/10">
               <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-brand-yellow shrink-0" />
+                <Calendar className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>{formattedDate}</span>
               </div>
 
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-brand-yellow shrink-0" />
+                <Clock className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>{article.readingTimeMinutes} min read</span>
               </div>
 
               {article.author?.name && (
                 <div className="flex items-center gap-2">
-                  <User className="w-4 h-4 text-brand-yellow shrink-0" />
+                  <User className="w-4 h-4 text-amber-600 shrink-0" />
                   <span>
-                    <strong className="font-semibold text-brand-white">
+                    <span className="text-brand-navy font-normal">
                       {article.author.name}
-                    </strong>
+                    </span>
                     {article.author.role && (
-                      <span className="text-brand-white/55">
+                      <span className="text-brand-navy/60">
                         {" "}
                         • {article.author.role}
                       </span>
@@ -273,7 +273,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
             <div className="lg:col-span-8 min-w-0">
               {/* Custom Key Summary Callout (only shown when distinct from opening prose) */}
               {showCustomSummary && (
-                <div className="p-6 md:p-7 rounded-2xl bg-brand-white border border-brand-navy/10 border-l-4 border-l-brand-yellow shadow-xs mb-7">
+                <div className="p-6 md:p-7 rounded-2xl bg-slate-50 border border-slate-200 border-l-4 border-l-brand-yellow mb-8">
                   <div className="flex items-center gap-2 text-[11px] font-display uppercase tracking-widest font-bold text-brand-navy mb-2">
                     <Lightbulb className="w-3.5 h-3.5 text-brand-yellow" />
                     <span>Key Summary</span>
@@ -284,13 +284,13 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
                 </div>
               )}
 
-              {/* Article Prose Sheet */}
-              <article className="bg-brand-white p-6 sm:p-10 md:p-12 rounded-2xl border border-brand-navy/10 shadow-xs">
+              {/* Open Editorial Prose Column */}
+              <article className="py-1 sm:py-2">
                 <BlogArticleBody content={article.content} />
 
                 {/* Topic Tags */}
                 {article.tags && article.tags.length > 0 && (
-                  <div className="mt-10 pt-6 border-t border-brand-navy/10 flex flex-wrap items-center gap-2">
+                  <div className="mt-10 pt-6 border-t border-slate-200 flex flex-wrap items-center gap-2">
                     <span className="inline-flex items-center gap-1.5 text-[11px] font-display uppercase tracking-wider font-bold text-brand-navy/55 mr-1">
                       <Tag className="w-3.5 h-3.5 text-brand-yellow" />
                       <span>Topics:</span>
@@ -299,7 +299,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
                       <Link
                         key={tag}
                         href={`/blog?search=${encodeURIComponent(tag)}`}
-                        className="px-3 py-1 rounded-full bg-brand-island-spice hover:bg-brand-yellow/25 text-brand-navy border border-brand-navy/10 text-xs font-sans font-medium transition-colors"
+                        className="px-3 py-1 rounded-full bg-slate-100 hover:bg-brand-yellow/25 text-brand-navy border border-slate-200 text-xs font-sans font-medium transition-colors"
                       >
                         #{tag}
                       </Link>
@@ -332,11 +332,11 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
 
       {/* Related Articles Section */}
       {related.length > 0 && (
-        <Section className="bg-brand-white border-t border-brand-navy/10 py-16 md:py-20 lg:py-24">
+        <Section className="bg-slate-50/75 border-t border-slate-200/80 py-16 md:py-20 lg:py-24">
           <Container className="max-w-6xl mx-auto">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
               <div>
-                <span className="text-xs font-display uppercase tracking-widest font-bold text-brand-navy/70 bg-brand-navy/5 px-4 py-1.5 rounded-full border border-brand-navy/10 inline-block mb-3">
+                <span className="text-xs font-display uppercase tracking-widest font-bold text-brand-navy/70 bg-brand-white px-4 py-1.5 rounded-full border border-slate-200 inline-block mb-3">
                   MORE ARTICLES
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-display uppercase text-brand-navy">
@@ -345,7 +345,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
               </div>
               <Link
                 href="/blog"
-                className="px-4 py-2 rounded-xl border border-brand-navy/15 bg-brand-island-spice/60 hover:bg-brand-navy hover:text-brand-white text-xs font-display uppercase tracking-wider font-bold text-brand-navy transition-colors inline-flex items-center gap-2 self-start sm:self-auto"
+                className="px-4 py-2 rounded-xl border border-slate-200 bg-brand-white hover:bg-brand-navy hover:text-brand-white text-xs font-display uppercase tracking-wider font-bold text-brand-navy transition-colors inline-flex items-center gap-2 self-start sm:self-auto"
               >
                 <span>View All Articles</span>
                 <ArrowRight className="w-3.5 h-3.5" />
