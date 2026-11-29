@@ -99,6 +99,11 @@ alter table public.leads enable row level security;
 alter table public.company_info enable row level security;
 alter table public.admin_security enable row level security;
 
+-- Grant explicit table/schema permissions to service_role (prevents "permission denied for table" errors)
+grant usage on schema public to postgres, anon, authenticated, service_role;
+grant all privileges on all tables in schema public to postgres, service_role;
+grant all privileges on all sequences in schema public to postgres, service_role;
+
 -- 7. Public Storage Bucket for Blog & Service Images
 insert into storage.buckets (id, name, public)
 values ('weltriq-media', 'weltriq-media', true)

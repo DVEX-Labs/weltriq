@@ -101,13 +101,13 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     <ToastContext.Provider value={{ showToast, success, error, info, dismiss }}>
       {children}
 
-      {/* Global WELTRIQ Brand Toast Stack — Positioned cleanly away from floating WhatsApp button */}
+      {/* Global WELTRIQ Brand Toast Stack — Bottom-right in Admin (away from top Publish/Save buttons), Top-right on Public (away from WhatsApp button) */}
       {toasts.length > 0 && (
         <div
           aria-live="polite"
           aria-atomic="true"
           className={`fixed right-3 sm:right-6 z-[70] flex flex-col gap-2.5 w-[calc(100%-1.5rem)] sm:w-full max-w-sm pointer-events-none ${
-            isAdmin ? "top-16 md:top-5" : "top-20 sm:top-24"
+            isAdmin ? "bottom-5 sm:bottom-6" : "top-20 sm:top-24"
           }`}
         >
           {toasts.map((t) => {
@@ -118,7 +118,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               <div
                 key={t.id}
                 role="status"
-                className={`pointer-events-auto relative overflow-hidden rounded-2xl bg-[#0C1533]/98 text-white shadow-[0_18px_45px_rgba(12,21,51,0.38)] backdrop-blur-md border animate-in fade-in slide-in-from-top-3 duration-300 ${
+                className={`pointer-events-auto relative overflow-hidden rounded-2xl bg-[#0C1533]/98 text-white shadow-[0_18px_45px_rgba(12,21,51,0.38)] backdrop-blur-md border animate-in fade-in duration-300 ${
+                  isAdmin ? "slide-in-from-bottom-3" : "slide-in-from-top-3"
+                } ${
                   isError
                     ? "border-red-500/40"
                     : "border-[#FFC627]/35"

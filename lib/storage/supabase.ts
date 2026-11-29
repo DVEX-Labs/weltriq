@@ -14,11 +14,12 @@ let cachedConfigKey = "";
  * or null in local development when Supabase env vars are not configured.
  */
 export function getSupabaseAdmin(): SupabaseClient | null {
-  const url =
+  const url = (
     process.env.SUPABASE_URL ||
     process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    "";
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+    ""
+  ).trim();
+  const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
 
   if (!url || !serviceKey) {
     return null;
