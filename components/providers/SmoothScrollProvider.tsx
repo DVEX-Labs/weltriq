@@ -67,8 +67,16 @@ export function useSmoothScroll() {
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const isAdmin = pathname?.startsWith("/admin") ?? false;
 
   useEffect(() => {
+    // Keep /admin routes on 100% native scrolling so forms, textareas, and modals scroll freely
+    if (isAdmin) {
+      activeLenis = null;
+      notifySubscribers();
+      return;
+    }
+
     // 1. Initialize Lenis with controlled, non-overshooting damping
     const instance = new Lenis({
       lerp: 0.085, // Smooth damping that settles gently without skipping sections
@@ -112,7 +120,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       activeLenis = null;
       notifySubscribers();
     };
-  }, []);
+  }, [isAdmin]);
 
   // Reset scroll to top and refresh ScrollTrigger on navigation
   useEffect(() => {

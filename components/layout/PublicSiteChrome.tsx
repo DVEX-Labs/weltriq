@@ -14,17 +14,19 @@ interface PublicSiteChromeProps {
 export function PublicSiteChrome({ children }: PublicSiteChromeProps) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith("/admin");
+  const segments = pathname?.split("/").filter(Boolean) || [];
+  const isBlogDetail = segments[0] === "blog" && segments.length >= 2;
 
   // On Admin routes: No public navbar, no public footer, no WhatsApp button, no loader
   if (isAdmin) {
     return <div className="min-h-screen w-full flex flex-col">{children}</div>;
   }
 
-  // On Public Website routes: Render full chrome
+  // On Public Website routes: Render chrome (distraction-free header on blog detail pages)
   return (
     <>
       <WeltriqLoader />
-      <Navbar />
+      {!isBlogDetail && <Navbar />}
       <div className="flex-1 w-full">{children}</div>
       <Footer />
       <WhatsAppButton />

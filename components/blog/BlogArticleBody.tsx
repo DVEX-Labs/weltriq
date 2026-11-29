@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { headingToId, parseBlogBlocks } from "@/lib/blog/config";
 
 interface BlogArticleBodyProps {
   content: string;
@@ -7,39 +8,52 @@ interface BlogArticleBodyProps {
 }
 
 /**
- * Safe, zero-dependency Markdown parser designed for WELTRIQ editorial content.
- * Parses headings, blockquotes, lists, links, images, bold, and italic safely.
+ * Safe editorial parser for WELTRIQ blog content.
+ * Uses crisp Garet Book (400) + Bakbak One (400, no faux-bold) for clean readability.
  */
 export function BlogArticleBody({ content, className = "" }: BlogArticleBodyProps) {
-  const blocks = parseMarkdownBlocks(content);
+  const blocks = parseBlogBlocks(content);
+  let headingCounter = 0;
 
   return (
-    <article className={`space-y-6 font-sans text-brand-navy/85 leading-relaxed text-base sm:text-lg ${className}`}>
+    <article
+      className={`space-y-5 font-sans text-brand-navy/85 leading-[1.8] text-base sm:text-[17px] ${className}`}
+    >
       {blocks.map((block, idx) => {
         switch (block.type) {
-          case "h2":
+          case "h2": {
+            const anchorId = headingToId(block.text, headingCounter++);
             return (
               <h2
                 key={idx}
-                className="text-2xl sm:text-3xl md:text-4xl font-display uppercase text-brand-navy pt-6 pb-2 tracking-wide border-b border-brand-navy/10 leading-tight"
+                id={anchorId}
+                className="scroll-mt-10 text-xl sm:text-2xl font-display font-normal uppercase text-brand-navy pt-7 first:pt-0 pb-2.5 border-b border-brand-navy/10 tracking-wide leading-tight flex items-center gap-3"
               >
-                {renderInline(block.text)}
+                <span
+                  className="w-1.5 h-5 sm:h-6 rounded-full bg-brand-yellow shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{renderInline(block.text)}</span>
               </h2>
             );
-          case "h3":
+          }
+          case "h3": {
+            const anchorId = headingToId(block.text, headingCounter++);
             return (
               <h3
                 key={idx}
-                className="text-xl sm:text-2xl font-display uppercase text-brand-navy pt-4 pb-1 tracking-wide leading-snug"
+                id={anchorId}
+                className="scroll-mt-10 text-lg sm:text-xl font-display font-normal uppercase text-brand-navy pt-4 first:pt-0 tracking-wide leading-snug"
               >
                 {renderInline(block.text)}
               </h3>
             );
+          }
           case "h4":
             return (
               <h4
                 key={idx}
-                className="text-lg sm:text-xl font-display uppercase text-brand-navy pt-2 tracking-wide"
+                className="text-base sm:text-lg font-display font-normal uppercase text-brand-navy pt-3 tracking-wide"
               >
                 {renderInline(block.text)}
               </h4>
@@ -48,48 +62,55 @@ export function BlogArticleBody({ content, className = "" }: BlogArticleBodyProp
             return (
               <blockquote
                 key={idx}
-                className="border-l-4 border-brand-yellow pl-5 py-3 my-6 italic text-brand-navy/90 bg-brand-island-spice/60 rounded-r-lg font-sans"
+                className="border-l-4 border-brand-yellow pl-5 pr-4 py-4 my-6 italic text-brand-navy/90 bg-brand-island-spice rounded-r-2xl border-y border-r border-brand-navy/8 font-sans shadow-2xs"
               >
                 {renderInline(block.text)}
               </blockquote>
             );
           case "ul":
             return (
-              <ul key={idx} className="space-y-2.5 my-4 pl-2 list-none">
+              <ul key={idx} className="space-y-3.5 my-4 pl-1 list-none">
                 {block.items.map((item, itemIdx) => (
                   <li key={itemIdx} className="flex items-start gap-3">
-                    <span className="w-2 h-2 rounded-full bg-brand-yellow mt-2.5 shrink-0" aria-hidden="true" />
-                    <span>{renderInline(item)}</span>
+                    <span
+                      className="w-2 h-2 rounded-full bg-brand-yellow ring-4 ring-brand-yellow/15 mt-2.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span className="leading-[1.8]">{renderListItem(item)}</span>
                   </li>
                 ))}
               </ul>
             );
           case "ol":
             return (
-              <ol key={idx} className="space-y-2.5 my-4 pl-2 list-none">
+              <ol key={idx} className="space-y-3.5 my-4 pl-1 list-none">
                 {block.items.map((item, itemIdx) => (
                   <li key={itemIdx} className="flex items-start gap-3">
-                    <span className="text-xs font-display font-bold text-brand-yellow bg-brand-navy/5 px-2 py-0.5 rounded shrink-0 mt-1">
+                    <span className="text-xs font-display font-normal text-brand-navy bg-brand-yellow/25 border border-brand-yellow/40 px-2 py-0.5 rounded-md shrink-0 mt-1">
                       {String(itemIdx + 1).padStart(2, "0")}
                     </span>
-                    <span>{renderInline(item)}</span>
+                    <span className="leading-[1.8]">{renderListItem(item)}</span>
                   </li>
                 ))}
               </ol>
             );
           case "image":
             return (
-              <figure key={idx} className="my-8 rounded-xl overflow-hidden border border-brand-navy/10 bg-brand-white shadow-xs">
+              <figure
+                key={idx}
+                className="my-8 rounded-2xl overflow-hidden border border-brand-navy/10 bg-brand-white shadow-sm"
+              >
                 <div className="relative aspect-video w-full bg-neutral-100">
                   <Image
                     src={block.src}
-                    alt={block.alt || "Article diagram"}
+                    alt={block.alt || "Article illustration"}
                     fill
+                    sizes="(max-width: 1024px) 100vw, 760px"
                     className="object-cover"
                   />
                 </div>
                 {block.alt && (
-                  <figcaption className="text-center text-xs text-brand-navy/60 p-3 italic bg-brand-island-spice/40 border-t border-brand-navy/5">
+                  <figcaption className="text-center text-xs text-brand-navy/65 px-4 py-3 italic bg-brand-island-spice/60 border-t border-brand-navy/8">
                     {block.alt}
                   </figcaption>
                 )}
@@ -98,7 +119,7 @@ export function BlogArticleBody({ content, className = "" }: BlogArticleBodyProp
           case "p":
           default:
             return (
-              <p key={idx} className="leading-relaxed">
+              <p key={idx} className="leading-[1.8]">
                 {renderInline(block.text)}
               </p>
             );
@@ -108,146 +129,56 @@ export function BlogArticleBody({ content, className = "" }: BlogArticleBodyProp
   );
 }
 
-/* =========================================================================
-   MARKDOWN PARSING UTILITIES
-   ========================================================================= */
+/**
+ * Highlights plain "Term (optional details): description" bullets cleanly using readable
+ * Garet Book + subtle Brand Yellow highlight instead of heavy Garet-Heavy (800) weight.
+ */
+function renderListItem(text: string): React.ReactNode {
+  if (!text.includes("**")) {
+    const labelMatch = text.match(/^([^:]{2,70}):(\s+.*)$/);
+    if (labelMatch && !/^https?$/i.test(labelMatch[1].trim())) {
+      const fullLabel = labelMatch[1];
+      const parenMatch = fullLabel.match(/^(.+?)(\s*\([^)]+\))$/);
+      const coreTerm = parenMatch ? parenMatch[1].trim() : fullLabel.trim();
+      const parenSuffix = parenMatch ? parenMatch[2] : "";
 
-type Block =
-  | { type: "h2" | "h3" | "h4" | "p" | "blockquote"; text: string }
-  | { type: "ul" | "ol"; items: string[] }
-  | { type: "image"; src: string; alt: string };
-
-function parseMarkdownBlocks(raw: string): Block[] {
-  const lines = raw.split(/\r?\n/);
-  const blocks: Block[] = [];
-  let currentParagraph: string[] = [];
-
-  const flushParagraph = () => {
-    if (currentParagraph.length > 0) {
-      const text = currentParagraph.join(" ").trim();
-      if (text) {
-        blocks.push({ type: "p", text });
-      }
-      currentParagraph = [];
+      return (
+        <>
+          <strong className="font-normal text-brand-navy bg-brand-yellow/25 px-1.5 py-0.5 rounded-md">
+            {coreTerm}
+          </strong>
+          {parenSuffix && (
+            <span className="text-brand-navy/75">{parenSuffix}</span>
+          )}
+          <span className="text-brand-navy/90">:</span>
+          {renderInline(labelMatch[2])}
+        </>
+      );
     }
-  };
-
-  let i = 0;
-  while (i < lines.length) {
-    const line = lines[i];
-    const trimmed = line.trim();
-
-    if (!trimmed) {
-      flushParagraph();
-      i++;
-      continue;
-    }
-
-    // Heading 2 (## )
-    if (trimmed.startsWith("## ")) {
-      flushParagraph();
-      blocks.push({ type: "h2", text: trimmed.slice(3).trim() });
-      i++;
-      continue;
-    }
-
-    // Heading 3 (### )
-    if (trimmed.startsWith("### ")) {
-      flushParagraph();
-      blocks.push({ type: "h3", text: trimmed.slice(4).trim() });
-      i++;
-      continue;
-    }
-
-    // Heading 4 (#### )
-    if (trimmed.startsWith("#### ")) {
-      flushParagraph();
-      blocks.push({ type: "h4", text: trimmed.slice(5).trim() });
-      i++;
-      continue;
-    }
-
-    // Image ![alt](src)
-    const imgMatch = trimmed.match(/^!\[(.*?)\]\((.*?)\)$/);
-    if (imgMatch) {
-      flushParagraph();
-      blocks.push({ type: "image", alt: imgMatch[1], src: imgMatch[2] });
-      i++;
-      continue;
-    }
-
-    // Blockquote (> )
-    if (trimmed.startsWith("> ")) {
-      flushParagraph();
-      const quoteLines: string[] = [trimmed.slice(2).trim()];
-      while (i + 1 < lines.length && lines[i + 1].trim().startsWith("> ")) {
-        i++;
-        quoteLines.push(lines[i].trim().slice(2).trim());
-      }
-      blocks.push({ type: "blockquote", text: quoteLines.join(" ") });
-      i++;
-      continue;
-    }
-
-    // Bullet List (- or *)
-    if (/^[-*]\s+/.test(trimmed)) {
-      flushParagraph();
-      const items: string[] = [trimmed.replace(/^[-*]\s+/, "").trim()];
-      while (i + 1 < lines.length && /^[-*]\s+/.test(lines[i + 1].trim())) {
-        i++;
-        items.push(lines[i].trim().replace(/^[-*]\s+/, "").trim());
-      }
-      blocks.push({ type: "ul", items });
-      i++;
-      continue;
-    }
-
-    // Numbered List (1. )
-    if (/^\d+\.\s+/.test(trimmed)) {
-      flushParagraph();
-      const items: string[] = [trimmed.replace(/^\d+\.\s+/, "").trim()];
-      while (i + 1 < lines.length && /^\d+\.\s+/.test(lines[i + 1].trim())) {
-        i++;
-        items.push(lines[i].trim().replace(/^\d+\.\s+/, "").trim());
-      }
-      blocks.push({ type: "ol", items });
-      i++;
-      continue;
-    }
-
-    // Default: accumulate lines for paragraph
-    currentParagraph.push(trimmed);
-    i++;
   }
-
-  flushParagraph();
-  return blocks;
+  return renderInline(text);
 }
 
-/**
- * Parses inline elements: **bold**, *italic*, and [links](url).
- */
 function renderInline(text: string): React.ReactNode {
-  // Regex to tokenize bold, italic, and links
   const regex = /(\*\*.*?\*\*|\*.*?\*|\[.*?\]\(.*?\))/g;
   const parts = text.split(regex);
 
   return parts.map((part, index) => {
-    // Bold
     if (part.startsWith("**") && part.endsWith("**") && part.length >= 4) {
       return (
-        <strong key={index} className="font-bold text-brand-navy">
+        <strong
+          key={index}
+          className="font-normal text-brand-navy bg-brand-yellow/20 px-1 py-0.5 rounded"
+        >
           {part.slice(2, -2)}
         </strong>
       );
     }
 
-    // Italic
     if (part.startsWith("*") && part.endsWith("*") && part.length >= 2) {
       return <em key={index}>{part.slice(1, -1)}</em>;
     }
 
-    // Link [label](href)
     const linkMatch = part.match(/^\[(.*?)\]\((.*?)\)$/);
     if (linkMatch) {
       const isExternal = linkMatch[2].startsWith("http");
@@ -257,7 +188,7 @@ function renderInline(text: string): React.ReactNode {
           href={linkMatch[2]}
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noopener noreferrer" : undefined}
-          className="text-brand-navy underline underline-offset-4 hover:text-brand-yellow font-medium transition-colors"
+          className="text-brand-navy underline decoration-brand-yellow decoration-2 underline-offset-4 hover:text-brand-navy/80 transition-colors"
         >
           {linkMatch[1]}
         </a>
