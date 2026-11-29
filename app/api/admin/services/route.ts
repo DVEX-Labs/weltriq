@@ -56,8 +56,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ service: created }, { status: 201 });
   } catch (error: unknown) {
     console.error("Create service error:", error);
-    const message = error instanceof Error ? error.message : "Failed to create service.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Could not save the service right now. Please try again." },
+      { status: 500 }
+    );
   }
 }
 
@@ -80,8 +82,10 @@ export async function PUT(request: NextRequest) {
     return NextResponse.json({ service: updated });
   } catch (error: unknown) {
     console.error("Update service error:", error);
-    const message = error instanceof Error ? error.message : "Failed to update service.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Could not update the service right now. Please try again." },
+      { status: 500 }
+    );
   }
 }
 
@@ -107,8 +111,10 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ success: true, message: "Service deleted successfully." });
   } catch (error: unknown) {
     console.error("Delete service error:", error);
-    const message = error instanceof Error ? error.message : "Failed to delete service.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Could not remove the service right now. Please try again." },
+      { status: 500 }
+    );
   }
 }
 

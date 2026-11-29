@@ -103,10 +103,13 @@ export function AdminBlogList({ initialArticles }: AdminBlogListProps) {
         router.refresh();
       } else {
         const data = await res.json().catch(() => null);
-        toast.error("Delete Failed", data?.error || `Failed to delete article (HTTP ${res.status}).`);
+        toast.error(
+          "Delete Failed",
+          data?.error || "Could not delete this article right now. Please try again."
+        );
       }
     } catch {
-      toast.error("Network Error", "Could not delete article. Please try again.");
+      toast.error("Connection Issue", "Could not delete this article. Please try again.");
     } finally {
       setIsDeleting(false);
     }

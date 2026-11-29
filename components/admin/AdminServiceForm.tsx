@@ -98,13 +98,17 @@ export function AdminServiceForm({
 
       const data = await res.json().catch(() => null);
       if (!res.ok) {
-        throw new Error(data?.error || `Image upload failed (HTTP ${res.status}).`);
+        const msg =
+          data?.error || "Could not upload the photo right now. Please try again.";
+        setError(msg);
+        toast.error("Upload Failed", msg);
+        return;
       }
 
       setImage(data.url);
       toast.success("Image Uploaded", "Service card photo uploaded successfully.");
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Failed to upload image.";
+    } catch {
+      const msg = "Unable to upload right now. Please check your connection and try again.";
       setError(msg);
       toast.error("Upload Failed", msg);
     } finally {
@@ -172,7 +176,12 @@ export function AdminServiceForm({
 
       const data = await res.json().catch(() => null);
       if (!res.ok) {
-        throw new Error(data?.error || `Failed to save service (HTTP ${res.status}).`);
+        const msg =
+          data?.error || "Could not save this service right now. Please try again.";
+        setError(msg);
+        toast.error("Save Failed", msg);
+        setSaving(false);
+        return;
       }
 
       const successMsg = isEditing
@@ -186,8 +195,8 @@ export function AdminServiceForm({
 
       router.push("/admin/services");
       router.refresh();
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "An error occurred.";
+    } catch {
+      const msg = "Unable to save right now. Please check your connection and try again.";
       setError(msg);
       toast.error("Save Failed", msg);
       setSaving(false);

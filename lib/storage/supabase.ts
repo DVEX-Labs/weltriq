@@ -45,8 +45,9 @@ export function isServerlessReadOnlyEnv(): boolean {
 
 export function assertWritableStorageAvailable(supabase: SupabaseClient | null): void {
   if (!supabase && isServerlessReadOnlyEnv()) {
+    console.error("Serverless write blocked: SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY is missing.");
     throw new Error(
-      "Supabase is not connected yet. Add SUPABASE_URL (or NEXT_PUBLIC_SUPABASE_URL) and SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables."
+      "Service is temporarily unavailable right now. Please try again in a moment."
     );
   }
 }
@@ -116,8 +117,9 @@ export async function writeLocalJsonFile<T>(
   data: T
 ): Promise<void> {
   if (isServerlessReadOnlyEnv()) {
+    console.error("Attempted local JSON write in serverless environment without Supabase.");
     throw new Error(
-      "Supabase is not connected yet. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables."
+      "Service is temporarily unavailable right now. Please try again in a moment."
     );
   }
 

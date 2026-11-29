@@ -161,7 +161,8 @@ export async function updateAdminPassword(
     );
 
     if (error) {
-      throw new Error(`Failed to update password in Supabase: ${error.message}`);
+      console.error("Failed to update password in Supabase:", error.message);
+      throw new Error("Could not update your password right now. Please try again.");
     }
     await markSeedCompleted(supabase, SEED_KEY);
   } else {

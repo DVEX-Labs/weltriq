@@ -130,7 +130,10 @@ export function AdminCompanyInfo() {
       const data = await res.json().catch(() => null);
 
       if (!res.ok) {
-        throw new Error(data?.error || "Failed to update field.");
+        const msg = data?.error || "Could not update company details. Please try again.";
+        setStatusMessage({ type: "error", text: msg });
+        toast.error("Update Failed", msg);
+        return;
       }
 
       if (data?.info) {
@@ -145,8 +148,8 @@ export function AdminCompanyInfo() {
       setTimeout(() => {
         setFieldSuccess((prev) => ({ ...prev, [key]: false }));
       }, 2500);
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Error saving field.";
+    } catch {
+      const msg = "Unable to save right now. Please check your connection and try again.";
       setStatusMessage({ type: "error", text: msg });
       toast.error("Update Failed", msg);
     } finally {

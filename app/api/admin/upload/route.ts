@@ -69,7 +69,7 @@ export async function POST(request: NextRequest) {
       if (uploadError) {
         console.error("Supabase Storage upload error:", uploadError);
         return NextResponse.json(
-          { error: `Supabase image upload failed: ${uploadError.message}` },
+          { error: "Could not upload the photo right now. Please try again." },
           { status: 500 }
         );
       }
@@ -82,10 +82,11 @@ export async function POST(request: NextRequest) {
     }
 
     if (isServerlessReadOnlyEnv()) {
+      console.error("Image upload blocked: Supabase storage credentials missing in serverless env.");
       return NextResponse.json(
         {
           error:
-            "Supabase is not connected yet. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel to upload images on the live site.",
+            "Photo upload is temporarily unavailable right now. Please try again shortly.",
         },
         { status: 500 }
       );

@@ -6,17 +6,152 @@ import {
   List,
   Share2,
   Link2,
-  MessageSquare,
   ArrowRight,
   ChevronDown,
   ShieldCheck,
   MapPin,
   FileText,
+  Phone,
+  CheckCircle2,
+  Mail,
 } from "lucide-react";
 import { BlogHeading } from "@/lib/blog/config";
 import { useInspectionModal } from "@/components/providers/InspectionModalProvider";
 import { useToast } from "@/components/providers/ToastProvider";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppButton";
 import { contactInfo } from "@/data/contact";
+
+interface ShareControlsProps {
+  articleTitle: string;
+  articleUrl: string;
+  variant: "sidebar" | "mobile";
+}
+
+function ShareControls({ articleTitle, articleUrl, variant }: ShareControlsProps) {
+  const toast = useToast();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const getShareUrl = () =>
+    typeof window !== "undefined" ? window.location.href : articleUrl;
+
+  const handleCopyLink = async () => {
+    const shareTarget = getShareUrl();
+    try {
+      await navigator.clipboard.writeText(shareTarget);
+      toast.success("Link Copied", "Article link copied to your clipboard.");
+    } catch {
+      toast.error("Copy Failed", "Please copy the link from your browser address bar.");
+    }
+  };
+
+  const handleShareAll = async () => {
+    const shareTarget = getShareUrl();
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: articleTitle,
+          text: `${articleTitle} — WELTRIQ Roofing Guide`,
+          url: shareTarget,
+        });
+        return;
+      } catch (err: unknown) {
+        if (err instanceof Error && err.name === "AbortError") {
+          return;
+        }
+      }
+    }
+    setMenuOpen((prev) => !prev);
+  };
+
+  const shareUrl = getShareUrl();
+  const encodedUrl = encodeURIComponent(shareUrl);
+  const encodedTitle = encodeURIComponent(`${articleTitle} — WELTRIQ Roofing Guide`);
+
+  const shareChannels = [
+    {
+      label: "WhatsApp",
+      href: `https://wa.me/?text=${encodeURIComponent(`${articleTitle} — WELTRIQ Roofing Guide\n${shareUrl}`)}`,
+      accent: "text-emerald-700 bg-emerald-50 border-emerald-200 hover:bg-emerald-100",
+      isWhatsApp: true,
+    },
+    {
+      label: "LinkedIn",
+      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+      accent: "text-sky-800 bg-sky-50 border-sky-200 hover:bg-sky-100",
+    },
+    {
+      label: "X / Twitter",
+      href: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
+      accent: "text-brand-navy bg-slate-100 border-slate-200 hover:bg-slate-200",
+    },
+    {
+      label: "Facebook",
+      href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+      accent: "text-blue-800 bg-blue-50 border-blue-200 hover:bg-blue-100",
+    },
+    {
+      label: "Email",
+      href: `mailto:?subject=${encodedTitle}&body=${encodeURIComponent(`Check out this roofing guide from WELTRIQ:\n\n${articleTitle}\n${shareUrl}`)}`,
+      accent: "text-brand-navy bg-amber-50 border-amber-200 hover:bg-amber-100",
+      isEmail: true,
+    },
+  ];
+
+  const isMobile = variant === "mobile";
+
+  return (
+    <div className="space-y-3">
+      <div
+        className={
+          isMobile
+            ? "grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto"
+            : "grid grid-cols-2 gap-2.5"
+        }
+      >
+        <button
+          type="button"
+          onClick={handleShareAll}
+          className={`flex items-center justify-center gap-1.5 px-3.5 ${
+            isMobile ? "py-2" : "py-2.5"
+          } rounded-xl bg-brand-yellow hover:bg-[#F3B81F] text-brand-navy text-xs font-display font-normal uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer`}
+        >
+          <Share2 className="w-3.5 h-3.5 shrink-0" />
+          <span>Share</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={handleCopyLink}
+          className={`flex items-center justify-center gap-1.5 px-3.5 ${
+            isMobile ? "py-2" : "py-2.5"
+          } rounded-xl bg-brand-white hover:bg-brand-navy hover:text-brand-white hover:border-brand-navy text-brand-navy border border-slate-200 text-xs font-display font-normal uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer`}
+        >
+          <Link2 className="w-3.5 h-3.5 shrink-0" />
+          <span>Copy Link</span>
+        </button>
+      </div>
+
+      {menuOpen && (
+        <div className="pt-2 border-t border-slate-200/80 grid grid-cols-2 gap-2">
+          {shareChannels.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              target={item.isEmail ? undefined : "_blank"}
+              rel={item.isEmail ? undefined : "noopener noreferrer"}
+              onClick={() => setMenuOpen(false)}
+              className={`flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border text-[11px] font-display font-normal uppercase tracking-wider transition-colors ${item.accent}`}
+            >
+              {item.isWhatsApp && <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />}
+              {item.isEmail && <Mail className="w-3.5 h-3.5 shrink-0" />}
+              <span>{item.label}</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 interface BlogSidebarActionsProps {
   headings: BlogHeading[];
@@ -34,7 +169,6 @@ export function BlogSidebarActions({
   mode = "sidebar",
 }: BlogSidebarActionsProps) {
   const { openModal } = useInspectionModal();
-  const toast = useToast();
   const [activeId, setActiveId] = useState<string>(headings[0]?.id || "");
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -69,23 +203,7 @@ export function BlogSidebarActions({
     }
   };
 
-  const handleCopyLink = async () => {
-    const shareTarget = typeof window !== "undefined" ? window.location.href : articleUrl;
-    try {
-      await navigator.clipboard.writeText(shareTarget);
-      toast.success("Link Copied", "Article link copied to your clipboard.");
-    } catch {
-      toast.error("Copy Failed", "Please copy the link from your browser address bar.");
-    }
-  };
-
-  const whatsappShareUrl = `https://wa.me/?text=${encodeURIComponent(
-    `${articleTitle} — WELTRIQ Roofing Guide\n${articleUrl}`
-  )}`;
-
-  const whatsappConsultUrl = `https://wa.me/${contactInfo.whatsappNumber || "918136983928"}?text=${encodeURIComponent(
-    `Hello WELTRIQ Team, I just read "${articleTitle}" and would like a roofing consultation.`
-  )}`;
+  const telHref = `tel:${contactInfo.phone.replace(/\s+/g, "")}`;
 
   // Mobile collapsible TOC pill above article body
   if (mode === "mobile-toc") {
@@ -133,7 +251,7 @@ export function BlogSidebarActions({
   }
 
   return (
-    <aside className="hidden lg:block lg:sticky lg:top-28 space-y-5">
+    <div className="space-y-5">
       {/* 1. Table of Contents */}
       {headings.length > 0 && (
         <div className="rounded-2xl bg-slate-50/85 border border-slate-200/90 p-5 space-y-3.5">
@@ -177,68 +295,65 @@ export function BlogSidebarActions({
           </h3>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5">
-          <a
-            href={whatsappShareUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 text-xs font-display uppercase tracking-wider font-bold transition-colors"
-          >
-            <MessageSquare className="w-3.5 h-3.5 stroke-[2.2]" />
-            <span>WhatsApp</span>
-          </a>
-
-          <button
-            type="button"
-            onClick={handleCopyLink}
-            className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-gray-50 hover:bg-brand-navy hover:text-brand-yellow text-brand-navy border border-gray-200 text-xs font-display uppercase tracking-wider font-bold transition-colors cursor-pointer"
-          >
-            <Link2 className="w-3.5 h-3.5 stroke-[2.2]" />
-            <span>Copy Link</span>
-          </button>
-        </div>
+        <ShareControls
+          articleTitle={articleTitle}
+          articleUrl={articleUrl}
+          variant="sidebar"
+        />
       </div>
 
       {/* 3. Sticky Inspection Conversion Card */}
-      <div className="rounded-2xl bg-brand-navy text-brand-white p-6 shadow-lg border border-white/10 relative overflow-hidden space-y-4">
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-yellow via-amber-400 to-brand-yellow" />
+      <div className="rounded-2xl bg-brand-navy text-brand-white p-6 shadow-md border border-brand-navy relative overflow-hidden space-y-4">
+        <div
+          aria-hidden="true"
+          className="absolute -top-14 -right-14 w-36 h-36 rounded-full bg-brand-yellow/15 blur-2xl pointer-events-none"
+        />
 
-        <div className="inline-flex items-center gap-1.5 text-[10px] font-display uppercase tracking-widest text-brand-yellow bg-brand-yellow/10 px-2.5 py-1 rounded-full border border-brand-yellow/25 font-bold">
-          <ShieldCheck className="w-3.5 h-3.5" />
+        <div className="relative inline-flex items-center gap-1.5 text-[10px] font-display font-normal uppercase tracking-widest text-brand-yellow bg-white/8 px-3 py-1 rounded-full border border-white/10">
+          <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
           <span>Free Kerala Site Visit</span>
         </div>
 
-        <div className="space-y-1.5">
-          <h3 className="text-lg font-display uppercase tracking-wide leading-snug text-white">
+        <div className="relative space-y-1.5">
+          <h3 className="text-xl font-display font-normal uppercase tracking-wide leading-snug text-white">
             Planning a Roof Project?
           </h3>
           <p className="text-xs text-white/75 font-sans leading-relaxed">
-            Get a free on-site structural inspection and itemized cost estimate from our engineers.
+            Book an on-site visit from our engineering team across Kerala.
           </p>
         </div>
 
-        <div className="space-y-2 pt-1">
+        <ul className="relative space-y-2 text-xs text-white/85 font-sans pt-1">
+          <li className="flex items-center gap-2">
+            <CheckCircle2 className="w-3.5 h-3.5 text-brand-yellow shrink-0" />
+            <span>Free slope &amp; truss assessment</span>
+          </li>
+          <li className="flex items-center gap-2">
+            <CheckCircle2 className="w-3.5 h-3.5 text-brand-yellow shrink-0" />
+            <span>Itemized written cost estimate</span>
+          </li>
+        </ul>
+
+        <div className="relative space-y-2.5 pt-1">
           <button
             type="button"
             onClick={() => openModal(articleCategory)}
-            className="w-full py-2.5 px-4 rounded-xl bg-brand-yellow hover:bg-[#F3B81F] text-brand-navy font-display uppercase tracking-wider text-xs font-bold shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
+            className="w-full py-3 px-4 rounded-xl bg-brand-yellow hover:bg-[#F3B81F] text-brand-navy font-display font-normal uppercase tracking-wider text-xs transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
           >
-            <span>Book Site Inspection</span>
+            <span>Book Free Inspection</span>
             <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
           </button>
 
           <a
-            href={whatsappConsultUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-display uppercase tracking-wider text-xs font-bold transition-colors flex items-center justify-center gap-2"
+            href={telHref}
+            className="w-full py-2.5 px-4 rounded-xl bg-white/8 hover:bg-white/14 text-white border border-white/12 font-sans text-xs transition-colors flex items-center justify-center gap-2"
           >
-            <MessageSquare className="w-3.5 h-3.5 text-brand-yellow" />
-            <span>Chat on WhatsApp</span>
+            <Phone className="w-3.5 h-3.5 text-brand-yellow" />
+            <span>Call {contactInfo.phone}</span>
           </a>
         </div>
       </div>
-    </aside>
+    </div>
   );
 }
 
@@ -254,47 +369,24 @@ export function BlogBottomCta({
   articleUrl,
 }: BlogBottomCtaProps) {
   const { openModal } = useInspectionModal();
-  const toast = useToast();
 
   const whatsappConsultUrl = `https://wa.me/${contactInfo.whatsappNumber || "918136983928"}?text=${encodeURIComponent(
     `Hello WELTRIQ Team, I just read "${articleTitle}" and would like to enquire about roofing.`
   )}`;
 
-  const handleCopyLink = async () => {
-    const shareTarget = typeof window !== "undefined" ? window.location.href : articleUrl;
-    try {
-      await navigator.clipboard.writeText(shareTarget);
-      toast.success("Link Copied", "Article link copied to your clipboard.");
-    } catch {
-      toast.error("Copy Failed", "Please copy the link from your browser address bar.");
-    }
-  };
-
   return (
     <div className="mt-8 space-y-5">
       {/* Quick Mobile Share Bar */}
-      <div className="lg:hidden rounded-2xl bg-brand-white border border-brand-navy/10 p-4 flex items-center justify-between gap-3 shadow-xs">
-        <span className="text-xs font-display uppercase tracking-wider font-bold text-brand-navy flex items-center gap-2">
-          <Share2 className="w-4 h-4 text-brand-yellow" />
-          <span>Share Guide</span>
+      <div className="lg:hidden rounded-2xl bg-slate-50/90 border border-slate-200/90 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <span className="text-xs font-display font-normal uppercase tracking-wider text-brand-navy flex items-center gap-2 whitespace-nowrap">
+          <Share2 className="w-4 h-4 text-brand-yellow shrink-0" />
+          <span>Share This Guide</span>
         </span>
-        <div className="flex items-center gap-2">
-          <a
-            href={`https://wa.me/?text=${encodeURIComponent(`${articleTitle}\n${articleUrl}`)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-display uppercase font-bold"
-          >
-            WhatsApp
-          </a>
-          <button
-            type="button"
-            onClick={handleCopyLink}
-            className="px-3 py-1.5 rounded-lg bg-gray-50 text-brand-navy border border-gray-200 text-xs font-display uppercase font-bold cursor-pointer"
-          >
-            Copy Link
-          </button>
-        </div>
+        <ShareControls
+          articleTitle={articleTitle}
+          articleUrl={articleUrl}
+          variant="mobile"
+        />
       </div>
 
       {/* Desktop 3-Column Trust Strip (reinforces the sticky right inspection card without repeating it) */}
@@ -381,9 +473,9 @@ export function BlogBottomCta({
             href={whatsappConsultUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-display uppercase tracking-wider text-xs font-bold transition-colors inline-flex items-center gap-1.5"
+            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-display font-normal uppercase tracking-wider text-xs transition-colors inline-flex items-center gap-1.5"
           >
-            <MessageSquare className="w-3.5 h-3.5 text-brand-yellow" />
+            <WhatsAppIcon className="w-3.5 h-3.5 text-brand-yellow shrink-0" />
             <span>WhatsApp</span>
           </a>
         </div>

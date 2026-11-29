@@ -39,14 +39,18 @@ export function AdminServiceList({ initialServices }: AdminServiceListProps) {
 
       if (!res.ok) {
         const data = await res.json().catch(() => null);
-        throw new Error(data?.error || `Failed to delete service (HTTP ${res.status}).`);
+        const msg =
+          data?.error || "Could not remove this service right now. Please try again.";
+        setErrorMessage(msg);
+        toast.error("Delete Failed", msg);
+        return;
       }
 
       setServices((prev) => prev.filter((s) => s.id !== deletingService.id));
       setDeletingService(null);
       toast.success("Service Removed", `"${removedTitle}" has been removed from the deck.`);
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Failed to delete service.";
+    } catch {
+      const msg = "Unable to remove right now. Please check your connection and try again.";
       setErrorMessage(msg);
       toast.error("Delete Failed", msg);
     } finally {

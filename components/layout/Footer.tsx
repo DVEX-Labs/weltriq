@@ -7,10 +7,10 @@ export function Footer() {
   return (
     <footer className="bg-brand-navy text-brand-white border-t border-brand-white/10">
       <Container className="py-14 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12 pb-12 border-b border-brand-white/10">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-10 lg:gap-12 pb-12 border-b border-brand-white/10">
 
           {/* Brand Column */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="col-span-2 md:col-span-1 lg:col-span-2 space-y-4">
             <Link href="/" className="inline-block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow rounded-xl">
               <div className="bg-brand-white px-3.5 py-2 rounded-md inline-block shadow-sm group-hover:bg-white/95 transition-colors">
                 <Image
@@ -97,7 +97,7 @@ export function Footer() {
           </div>
 
           {/* Contact */}
-          <div className="space-y-3.5">
+          <div className="col-span-2 md:col-span-1 space-y-3.5">
             <span className="text-[11px] font-display uppercase tracking-[0.18em] text-brand-white/40 block">
               Contact
             </span>

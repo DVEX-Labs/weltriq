@@ -16,7 +16,6 @@ import {
   PenLine,
   ExternalLink,
   Clock,
-  Tag as TagIcon,
   Save,
   RotateCcw,
 } from "lucide-react";
@@ -79,9 +78,6 @@ export function AdminBlogForm({ initialData, isEditing = false }: AdminBlogFormP
   const [newCategoryName, setNewCategoryName] = useState("");
   const [categoryAddedNotice, setCategoryAddedNotice] = useState(false);
 
-  const [tags, setTags] = useState<string[]>(initialData?.tags || []);
-  const [tagInput, setTagInput] = useState("");
-
   // Interactive UI State
   const [editorTab, setEditorTab] = useState<"write" | "preview">("write");
   const [isDraggingCover, setIsDraggingCover] = useState(false);
@@ -109,7 +105,6 @@ export function AdminBlogForm({ initialData, isEditing = false }: AdminBlogFormP
             content?: string;
             status?: BlogStatus;
             category?: string;
-            tags?: string[];
             updatedAtLocal?: number;
           };
 
@@ -136,9 +131,6 @@ export function AdminBlogForm({ initialData, isEditing = false }: AdminBlogFormP
                 prev.includes(restoredCat) ? prev : [...prev, restoredCat]
               );
             }
-            if (Array.isArray(parsed.tags)) {
-              setTags(parsed.tags.filter((t): t is string => typeof t === "string"));
-            }
             setHasLocalDraft(true);
           }
         }
@@ -162,14 +154,12 @@ export function AdminBlogForm({ initialData, isEditing = false }: AdminBlogFormP
         coverImage !== (initialData?.coverImage || "") ||
         content !== (initialData?.content || "") ||
         status !== (initialData?.status || "published") ||
-        category !== (initialData?.category || BLOG_CATEGORIES[0]) ||
-        JSON.stringify(tags) !== JSON.stringify(initialData?.tags || [])
+        category !== (initialData?.category || BLOG_CATEGORIES[0])
       : Boolean(
           title.trim() ||
             excerpt.trim() ||
             coverImage.trim() ||
-            content.trim() ||
-            tags.length > 0
+            content.trim()
         );
 
     const timer = window.setTimeout(() => {
@@ -188,7 +178,6 @@ export function AdminBlogForm({ initialData, isEditing = false }: AdminBlogFormP
             content,
             status,
             category,
-            tags,
             updatedAtLocal: Date.now(),
           })
         );
@@ -210,7 +199,6 @@ export function AdminBlogForm({ initialData, isEditing = false }: AdminBlogFormP
     content,
     status,
     category,
-    tags,
   ]);
 
   const handleDiscardLocalDraft = () => {
@@ -225,7 +213,6 @@ export function AdminBlogForm({ initialData, isEditing = false }: AdminBlogFormP
     setContent(initialData?.content || "");
     setStatus(initialData?.status || "published");
     setCategory(initialData?.category || BLOG_CATEGORIES[0]);
-    setTags(initialData?.tags || []);
     setHasLocalDraft(false);
     toast.success("Draft Cleared", isEditing ? "Reverted to saved article." : "Cleared unsaved draft.");
   };
@@ -251,20 +238,6 @@ export function AdminBlogForm({ initialData, isEditing = false }: AdminBlogFormP
     setTimeout(() => setCategoryAddedNotice(false), 2500);
   };
 
-  // Tags handlers
-  const handleAddTag = () => {
-    const cleaned = tagInput.trim().replace(/^#/, "");
-    if (!cleaned) return;
-    if (!tags.some((t) => t.toLowerCase() === cleaned.toLowerCase())) {
-      setTags((prev) => [...prev, cleaned]);
-    }
-    setTagInput("");
-  };
-
-  const handleRemoveTag = (tagToRemove: string) => {
-    setTags((prev) => prev.filter((t) => t !== tagToRemove));
-  };
-
   // Cover image upload handler
   const uploadCoverFile = async (file: File) => {
     if (!file.type.startsWith("image/")) {
@@ -286,7 +259,8 @@ export function AdminBlogForm({ initialData, isEditing = false }: AdminBlogFormP
 
       const data = await res.json().catch(() => null);
       if (!res.ok) {
-        const msg = data?.error || `Image upload failed (HTTP ${res.status}).`;
+        const msg =
+          data?.error || "Could not upload the photo right now. Please try again.";
         setError(msg);
         toast.error("Upload Failed", msg);
         return;
@@ -295,9 +269,9 @@ export function AdminBlogForm({ initialData, isEditing = false }: AdminBlogFormP
       setCoverImage(data.url);
       toast.success("Cover Uploaded", "Featured photo is ready.");
     } catch {
-      const msg = "Network error while uploading image.";
+      const msg = "Unable to upload right now. Please check your connection and try again.";
       setError(msg);
-      toast.error("Upload Error", msg);
+      toast.error("Upload Failed", msg);
     } finally {
       setUploadingImage(false);
     }
@@ -360,7 +334,7 @@ export function AdminBlogForm({ initialData, isEditing = false }: AdminBlogFormP
       slug: finalSlug,
       excerpt: finalExcerpt,
       category: category.trim() || BLOG_CATEGORIES[0],
-      tags,
+      tags: initialData?.tags || [],
       coverImage: coverImage.trim(),
       coverImageAlt: title.trim(),
       content: content.trim(),
@@ -383,7 +357,8 @@ export function AdminBlogForm({ initialData, isEditing = false }: AdminBlogFormP
 
       const data = await res.json().catch(() => null);
       if (!res.ok) {
-        const msg = data?.error || `Failed to save article (HTTP ${res.status}).`;
+        const msg =
+          data?.error || "Could not save your article right now. Please try again.";
         setError(msg);
         toast.error("Save Failed", msg);
         setSaving(false);
@@ -413,9 +388,9 @@ export function AdminBlogForm({ initialData, isEditing = false }: AdminBlogFormP
       router.push("/admin/blogs");
       router.refresh();
     } catch {
-      const msg = "Network error while saving. Please check your connection.";
+      const msg = "Unable to save right now. Please check your connection and try again.";
       setError(msg);
-      toast.error("Network Error", msg);
+      toast.error("Save Failed", msg);
       setSaving(false);
     }
   };
@@ -810,59 +785,6 @@ export function AdminBlogForm({ initialData, isEditing = false }: AdminBlogFormP
                 <div className="text-xs text-emerald-700 font-medium flex items-center gap-1">
                   <Check className="w-3.5 h-3.5" />
                   <span>Category added &amp; selected.</span>
-                </div>
-              )}
-            </div>
-
-            {/* Topic Tags Chips */}
-            <div className="pt-4 border-t border-gray-100 space-y-2.5">
-              <label className="flex items-center gap-1.5 text-xs font-display uppercase tracking-wider font-bold text-brand-navy">
-                <TagIcon className="w-3.5 h-3.5 text-brand-yellow" />
-                <span>Topic Tags</span>
-              </label>
-
-              <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  value={tagInput}
-                  onChange={(e) => setTagInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === ",") {
-                      e.preventDefault();
-                      handleAddTag();
-                    }
-                  }}
-                  placeholder="e.g., Kerala Monsoon, Stone Coated"
-                  className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-gray-200 text-xs font-sans text-brand-navy placeholder:text-gray-400 focus:outline-none focus:border-brand-navy bg-gray-50/40"
-                />
-                <button
-                  type="button"
-                  onClick={handleAddTag}
-                  disabled={!tagInput.trim()}
-                  className="px-3 py-2 rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 disabled:opacity-40 text-brand-navy text-xs font-display uppercase font-bold cursor-pointer shrink-0"
-                >
-                  Add
-                </button>
-              </div>
-
-              {tags.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-island-spice border border-brand-navy/15 text-xs font-sans text-brand-navy"
-                    >
-                      <span>#{tag}</span>
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveTag(tag)}
-                        className="text-brand-navy/50 hover:text-red-600 cursor-pointer"
-                        aria-label={`Remove ${tag}`}
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </span>
-                  ))}
                 </div>
               )}
             </div>

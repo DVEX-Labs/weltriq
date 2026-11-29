@@ -64,8 +64,10 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ success: deleted });
   } catch (error: unknown) {
     console.error("Delete lead error:", error);
-    const message = error instanceof Error ? error.message : "Failed to delete lead.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Could not remove this inquiry right now. Please try again." },
+      { status: 500 }
+    );
   }
 }
 

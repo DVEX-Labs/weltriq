@@ -99,10 +99,13 @@ export function AdminSecurity() {
         body: JSON.stringify({ currentPassword, newPassword, confirmPassword }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => null);
 
       if (!res.ok) {
-        throw new Error(data.error || "Failed to update password.");
+        const msg = data?.error || "Could not update your password right now. Please try again.";
+        setStatus({ type: "error", text: msg });
+        showToast("error", "Update Failed", msg);
+        return;
       }
 
       const successMsg = "Password updated successfully! Please keep your new credentials in a safe place.";
@@ -117,8 +120,8 @@ export function AdminSecurity() {
       setNewPassword("");
       setConfirmPassword("");
       setLastUpdated(new Date().toISOString());
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Error updating password.";
+    } catch {
+      const msg = "Unable to update right now. Please check your connection and try again.";
       setStatus({ type: "error", text: msg });
       showToast("error", "Update Failed", msg);
     } finally {

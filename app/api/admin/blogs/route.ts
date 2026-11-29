@@ -51,8 +51,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ article: created }, { status: 201 });
   } catch (error: unknown) {
     console.error("Create article error:", error);
-    const message = error instanceof Error ? error.message : "Failed to create article.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Could not publish the article right now. Please try again." },
+      { status: 500 }
+    );
   }
 }
 
@@ -72,8 +74,10 @@ export async function PUT(request: NextRequest) {
     return NextResponse.json({ article: updated });
   } catch (error: unknown) {
     console.error("Update article error:", error);
-    const message = error instanceof Error ? error.message : "Failed to update article.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Could not save changes right now. Please try again." },
+      { status: 500 }
+    );
   }
 }
 
@@ -99,7 +103,9 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ success: true, message: "Article deleted successfully." });
   } catch (error: unknown) {
     console.error("Delete article error:", error);
-    const message = error instanceof Error ? error.message : "Failed to delete article.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json(
+      { error: "Could not delete the article right now. Please try again." },
+      { status: 500 }
+    );
   }
 }

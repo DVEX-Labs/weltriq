@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Clock, Calendar, User, Tag, Lightbulb } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Calendar, Lightbulb } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { getPublishedArticleBySlug, getRelatedArticles } from "@/lib/blog/db";
@@ -215,23 +215,6 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
                 <Clock className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>{article.readingTimeMinutes} min read</span>
               </div>
-
-              {article.author?.name && (
-                <div className="flex items-center gap-2">
-                  <User className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>
-                    <span className="text-brand-navy font-normal">
-                      {article.author.name}
-                    </span>
-                    {article.author.role && (
-                      <span className="text-brand-navy/60">
-                        {" "}
-                        • {article.author.role}
-                      </span>
-                    )}
-                  </span>
-                </div>
-              )}
             </div>
           </div>
         </Container>
@@ -240,17 +223,17 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
       {/* Main Article Workspace */}
       <section className="pb-16 md:pb-24">
         <Container className="max-w-6xl mx-auto">
-          {/* Overlapping 16:9 Featured Cover Image */}
+          {/* Overlapping Sleek Wide Cover Banner */}
           {article.coverImage ? (
-            <div className="-mt-12 sm:-mt-14 md:-mt-16 mb-8 md:mb-12 relative z-20">
-              <div className="relative aspect-video w-full rounded-2xl overflow-hidden shadow-xl border-4 border-brand-white bg-brand-white">
+            <div className="-mt-12 sm:-mt-14 md:-mt-16 mb-8 md:mb-10 relative z-20">
+              <div className="relative w-full aspect-video sm:aspect-auto sm:h-[340px] md:h-[400px] lg:h-[430px] rounded-2xl overflow-hidden shadow-xl border-4 border-brand-white bg-brand-white">
                 <Image
                   src={article.coverImage}
                   alt={article.coverImageAlt || article.title}
                   fill
                   priority
                   sizes="(max-width: 1200px) 100vw, 1152px"
-                  className="object-cover"
+                  className="object-cover object-center"
                 />
               </div>
             </div>
@@ -287,25 +270,6 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
               {/* Open Editorial Prose Column */}
               <article className="py-1 sm:py-2">
                 <BlogArticleBody content={article.content} />
-
-                {/* Topic Tags */}
-                {article.tags && article.tags.length > 0 && (
-                  <div className="mt-10 pt-6 border-t border-slate-200 flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-display uppercase tracking-wider font-bold text-brand-navy/55 mr-1">
-                      <Tag className="w-3.5 h-3.5 text-brand-yellow" />
-                      <span>Topics:</span>
-                    </span>
-                    {article.tags.map((tag) => (
-                      <Link
-                        key={tag}
-                        href={`/blog?search=${encodeURIComponent(tag)}`}
-                        className="px-3 py-1 rounded-full bg-slate-100 hover:bg-brand-yellow/25 text-brand-navy border border-slate-200 text-xs font-sans font-medium transition-colors"
-                      >
-                        #{tag}
-                      </Link>
-                    ))}
-                  </div>
-                )}
               </article>
 
               {/* Mobile Share Strip + Full-Width Inspection CTA */}
