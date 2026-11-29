@@ -9,7 +9,6 @@ import { Section } from "@/components/ui/Section";
 import { getPublishedArticleBySlug, getRelatedArticles } from "@/lib/blog/db";
 import { extractBlogHeadings } from "@/lib/blog/config";
 import { BlogArticleBody } from "@/components/blog/BlogArticleBody";
-import { BlogReadingProgress } from "@/components/blog/BlogReadingProgress";
 import { BlogSidebarActions, BlogBottomCta } from "@/components/blog/BlogSidebarActions";
 import { BlogCard } from "@/components/blog/BlogCard";
 
@@ -144,8 +143,6 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
 
   return (
     <main className="w-full bg-brand-island-spice/40">
-      <BlogReadingProgress />
-
       {/* Structured Data Script */}
       <script
         type="application/ld+json"
