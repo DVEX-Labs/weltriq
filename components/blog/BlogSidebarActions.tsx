@@ -113,7 +113,7 @@ function ShareControls({ articleTitle, articleUrl, variant }: ShareControlsProps
           onClick={handleShareAll}
           className={`flex items-center justify-center gap-1.5 px-3.5 ${
             isMobile ? "py-2" : "py-2.5"
-          } rounded-xl bg-brand-yellow hover:bg-[#F3B81F] text-brand-navy text-xs font-display font-normal uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer`}
+          } rounded-xl bg-brand-navy hover:bg-brand-navy/90 text-brand-white text-xs font-display font-normal uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer`}
         >
           <Share2 className="w-3.5 h-3.5 shrink-0" />
           <span>Share</span>
