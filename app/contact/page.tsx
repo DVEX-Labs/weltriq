@@ -1,16 +1,14 @@
 import React from "react";
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ContactHero } from "@/components/sections/contact/ContactHero";
 import { ContactEnquiry } from "@/components/sections/contact/ContactEnquiry";
 import { ContactDirectInfo } from "@/components/sections/contact/ContactDirectInfo";
 
-export const metadata: Metadata = {
-  title: "Contact Us | WELTRIQ Roofing Solutions",
-  description: "Get in touch with WELTRIQ - Kerala's trusted roofing solutions partner. Contact us for site inspection and roofing quotations.",
-  alternates: {
-    canonical: "/contact",
-  },
-};
+export const metadata = pageMetadata(
+  "/contact",
+  "Contact Us | WELTRIQ Roofing Solutions",
+  "Get in touch with WELTRIQ - Kerala's trusted roofing solutions partner. Contact us for site inspection and roofing quotations.",
+);
 
 export default function ContactPage() {
   return (

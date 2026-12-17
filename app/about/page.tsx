@@ -1,18 +1,16 @@
 import React from "react";
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { AboutHero } from "@/components/sections/about/AboutHero";
 import { AboutMissionVision } from "@/components/sections/about/AboutMissionVision";
 import { AboutPhilosophy } from "@/components/sections/about/AboutPhilosophy";
 import { WeltriqPromise } from "@/components/sections/WeltriqPromise";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 
-export const metadata: Metadata = {
-  title: "About Us | WELTRIQ Roofing Solutions",
-  description: "Learn about WELTRIQ - Kerala's trusted roofing solutions partner. Professionally managed roofing with one accountable partner from planning to completion.",
-  alternates: {
-    canonical: "/about",
-  },
-};
+export const metadata = pageMetadata(
+  "/about",
+  "About Us | WELTRIQ Roofing Solutions",
+  "Learn about WELTRIQ - Kerala's trusted roofing solutions partner. Professionally managed roofing with one accountable partner from planning to completion.",
+);
 
 export default function AboutPage() {
   return (

@@ -102,7 +102,7 @@ body {
 }
 
 .animate-logo-breathe {
-  animation: logoBreathe 1.8s ease-in-out infinite;
+  animation: logoBreathe 0.9s ease-in-out 1;
   will-change: transform, opacity;
 }
 
@@ -127,3 +127,36 @@ body {
   animation-play-state: paused;
 }
 
+
+/* Start the brand reveal at first paint, even before hydration. */
+@keyframes curtain-out {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
+}
+.hero-line { display: block; }
+@keyframes hero-line-in {
+  from { transform: translateY(115%); opacity: 0; }
+}
+@keyframes hero-action-in {
+  from { transform: translateY(1.5rem) scale(.95); opacity: 0; }
+}
+@keyframes hero-ribbon-in {
+  from { transform: scaleX(0); opacity: 0; }
+}
+.weltriq-curtain {
+  pointer-events: none;
+  visibility: hidden;
+  animation: curtain-out 600ms ease-out 300ms both;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line, .hero-action {
+    animation: hero-line-in 700ms cubic-bezier(.16,1,.3,1) 300ms backwards;
+  }
+  .hero-second { animation-delay: 400ms; }
+  .hero-third { animation-delay: 500ms; }
+  .hero-action { animation-name: hero-action-in; animation-delay: 600ms; }
+  .hero-ribbon { animation: hero-ribbon-in 700ms ease-out 800ms backwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .weltriq-curtain, .animate-logo-breathe { animation: none; }
+}

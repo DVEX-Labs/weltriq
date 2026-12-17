@@ -1,5 +1,5 @@
 import React from "react";
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, X } from "lucide-react";
@@ -10,12 +10,11 @@ import { BlogGrid } from "@/components/blog/BlogGrid";
 import { BlogEmptyState } from "@/components/blog/BlogEmptyState";
 import { BlogSearchBar } from "@/components/blog/BlogSearchBar";
 
-export const metadata: Metadata = {
-  title: "Roofing Insights & Expert Guides | WELTRIQ",
-  description:
-    "Explore roofing guides, material insights, and practical advice to help you make informed decisions for your project.",
-  alternates: { canonical: "/blog" },
-};
+export const metadata = pageMetadata(
+  "/blog",
+  "Roofing Insights & Expert Guides | WELTRIQ",
+  "Explore roofing guides, material insights, and practical advice to help you make informed decisions for your project.",
+);
 
 export const dynamic = "force-dynamic";
 

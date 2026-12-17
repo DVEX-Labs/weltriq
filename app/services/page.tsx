@@ -1,5 +1,5 @@
 import React from "react";
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ServiceHero } from "@/components/sections/services/ServiceHero";
 import { ServicesShowcase } from "@/components/sections/services/ServicesShowcase";
 import { servicesPageServices } from "@/data/services";
@@ -7,13 +7,11 @@ import { ServiceDelivery } from "@/components/sections/services/ServiceDelivery"
 import { WeltriqPromise } from "@/components/sections/WeltriqPromise";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 
-export const metadata: Metadata = {
-  title: "Services | WELTRIQ Roofing Solutions",
-  description: "Professionally managed roofing services in Kerala. We provide Clay Tile, Metal, Ceramic, Polycarbonate, Shingles, UPVC, Stone Coated roofing, Sheet Installation, and Roof Renovation.",
-  alternates: {
-    canonical: "/services"
-  }
-};
+export const metadata = pageMetadata(
+  "/services",
+  "Services | WELTRIQ Roofing Solutions",
+  "Professionally managed roofing services in Kerala. We provide Clay Tile, Metal, Ceramic, Polycarbonate, Shingles, UPVC, Stone Coated roofing, Sheet Installation, and Roof Renovation.",
+);
 
 export default function ServicesPage() {
   return (

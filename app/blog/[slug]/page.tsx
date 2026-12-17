@@ -1,3 +1,4 @@
+import { BUSINESS_ID, LOGO, PREVIEW, SITE_URL, pageMetadata } from "@/lib/seo";
 import React from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -18,7 +19,7 @@ interface ArticlePageProps {
 
 export const dynamic = "force-dynamic";
 
-const SITE_URL = "https://weltriq.in";
+
 
 /**
  * Legacy posts auto-sliced the start of `content` as `excerpt`.
@@ -43,39 +44,29 @@ export async function generateMetadata({
 
   if (!article) {
     return {
-      title: "Article Not Found | WELTRIQ Roofing Solutions",
+      title: "Article Not Found",
       robots: { index: false, follow: false },
     };
   }
 
-  const title = article.seoTitle || `${article.title} | WELTRIQ`;
-  const description = article.seoDescription || article.excerpt;
-  const canonicalUrl = `${SITE_URL}/blog/${article.slug}`;
+  const title = article.seoTitle || article.title;
+  const metadata = pageMetadata(
+    "/blog/" + article.slug,
+    /\bweltriq\b/i.test(title) ? title : title + " | WELTRIQ",
+    article.seoDescription || article.excerpt,
+    article.coverImage
+      ? { url: new URL(article.coverImage, SITE_URL).href, alt: article.coverImageAlt || article.title }
+      : PREVIEW,
+  );
 
   return {
-    title,
-    description,
-    alternates: {
-      canonical: canonicalUrl,
-    },
+    ...metadata,
     openGraph: {
-      title,
-      description,
-      url: canonicalUrl,
+      ...metadata.openGraph,
       type: "article",
       publishedTime: article.publishedAt || article.createdAt,
       modifiedTime: article.updatedAt,
       section: article.category,
-      images: article.coverImage
-        ? [
-            {
-              url: article.coverImage,
-              width: 1200,
-              height: 675,
-              alt: article.coverImageAlt || article.title,
-            },
-          ]
-        : [],
     },
   };
 }
@@ -112,7 +103,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
     "@type": "Article",
     headline: article.title,
     description: article.seoDescription || article.excerpt,
-    image: article.coverImage ? [article.coverImage] : [],
+    image: [article.coverImage ? new URL(article.coverImage, SITE_URL).href : PREVIEW.url],
     datePublished: article.publishedAt || article.createdAt,
     dateModified: article.updatedAt,
     author: {
@@ -121,11 +112,12 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
       jobTitle: article.author?.role || "Roofing Specialist",
     },
     publisher: {
-      "@type": "Organization",
+      "@type": "RoofingContractor",
+      "@id": BUSINESS_ID,
       name: "WELTRIQ Roofing Solutions",
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/favicon.ico`,
+        url: LOGO,
       },
     },
     mainEntityOfPage: {

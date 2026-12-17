@@ -3,13 +3,7 @@
 import React, { useEffect, useSyncExternalStore, useCallback } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePathname } from "next/navigation";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 let activeLenis: Lenis | null = null;
 const subscribers = new Set<() => void>();
@@ -85,52 +79,44 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       smoothWheel: true,
       syncTouch: false, // Preserves 100% native 120Hz touch response on smartphones & tablets
       infinite: false,
+      autoRaf: true,
     });
 
     activeLenis = instance;
     notifySubscribers();
 
-    // 2. Synchronize Lenis scroll position with GSAP ScrollTrigger
-    instance.on("scroll", () => {
-      ScrollTrigger.update();
-    });
-
-    // 3. Connect Lenis's RAF loop to GSAP's high-precision ticker
-    const updateTicker = (time: number) => {
-      instance.raf(time * 1000);
-    };
-
-    gsap.ticker.add(updateTicker);
-    gsap.ticker.lagSmoothing(0); // Prevents sudden jumps when switching browser tabs
-
     // Enable Mobile Safari / iOS :active and touch-hover feedback across the entire site
     const enableTouchActive = () => {};
     window.addEventListener("touchstart", enableTouchActive, { passive: true });
 
-    // 4. Initial refresh after layout calculation
-    const timeout = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 100);
-
     return () => {
-      clearTimeout(timeout);
       window.removeEventListener("touchstart", enableTouchActive);
-      gsap.ticker.remove(updateTicker);
       instance.destroy();
       activeLenis = null;
       notifySubscribers();
     };
   }, [isAdmin]);
 
-  // Reset scroll to top and refresh ScrollTrigger on navigation
   useEffect(() => {
-    if (activeLenis) {
-      activeLenis.scrollTo(0, { immediate: true });
-      const t = setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 50);
-      return () => clearTimeout(t);
-    }
+    const instance = activeLenis;
+    if (!instance) return;
+    instance.scrollTo(0, { immediate: true });
+
+    // Only these two routes mount ScrollTrigger animations.
+    if (pathname !== "/services" && pathname !== "/about") return;
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => {
+      if (cancelled) return;
+      unsubscribe = instance.on("scroll", () => ScrollTrigger.update());
+      timer = setTimeout(() => ScrollTrigger.refresh(), 100);
+    });
+    return () => {
+      cancelled = true;
+      unsubscribe?.();
+      clearTimeout(timer);
+    };
   }, [pathname]);
 
   return <>{children}</>;

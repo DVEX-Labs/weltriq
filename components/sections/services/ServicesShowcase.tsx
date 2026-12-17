@@ -86,8 +86,8 @@ export function ServicesShowcase({
                           fill
                           sizes="(max-width: 768px) 100vw, 45vw"
                           className="object-cover object-center transform transition-transform duration-700 ease-out group-hover/img:scale-105"
-                          priority={index === 0}
-                          loading={index === 0 ? "eager" : "lazy"}
+                          loading="lazy"
+                          fetchPriority="low"
                           quality={75}
                         />
                       </div>

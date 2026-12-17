@@ -1,3 +1,4 @@
+import { BUSINESS_ID, SITE_URL, pageMetadata } from "@/lib/seo";
 import React from "react";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -13,9 +14,26 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = pageMetadata(
+  "/",
+  "WELTRIQ | Roofing Contractor in Palakkad, Kerala",
+  "WELTRIQ Roofing Solutions manages residential, commercial and industrial roofing projects across Kerala, from site inspection to installation and renovation.",
+);
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": SITE_URL + "/#website",
+  url: SITE_URL + "/",
+  name: "WELTRIQ",
+  alternateName: "WELTRIQ Roofing Solutions",
+  publisher: { "@id": BUSINESS_ID },
+};
+
 export default function HomePage() {
   return (
     <main className="w-full">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
       {/* 1. Hero — Pinned interactive frame-scrub scroll animation */}
       <HomeHeroScroll />
 

@@ -1,49 +1,44 @@
+import { SITE_URL } from "@/lib/seo";
 import { MetadataRoute } from "next";
 import { getPublishedArticles } from "@/lib/blog/db";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://weltriq.in";
 
   // Static marketing pages
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/`,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/services`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/services`,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/about`,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/blog`,
       changeFrequency: "daily",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/contact`,
       changeFrequency: "monthly",
       priority: 0.8,
     },
   ];
 
   // Dynamic published blog routes (drafts are strictly excluded)
-  const { items: publishedArticles } = await getPublishedArticles({ limit: 100 });
+  const { items: publishedArticles } = await getPublishedArticles({ limit: Number.MAX_SAFE_INTEGER });
   const blogRoutes: MetadataRoute.Sitemap = publishedArticles.map((article) => ({
-    url: `${baseUrl}/blog/${article.slug}`,
+    url: `${SITE_URL}/blog/${article.slug}`,
     lastModified: new Date(article.updatedAt || article.publishedAt || new Date()),
     changeFrequency: "monthly",
     priority: 0.7,

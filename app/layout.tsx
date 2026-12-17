@@ -1,3 +1,4 @@
+import { BUSINESS_ID, LOGO, SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -7,7 +8,7 @@ import { InspectionModalProvider } from "@/components/providers/InspectionModalP
 import { ToastProvider } from "@/components/providers/ToastProvider";
 
 const bakbakOne = localFont({
-  src: "./fonts/Bakbak_One/BakbakOne-Regular.ttf",
+  src: "./fonts/Bakbak_One/BakbakOne-Regular.woff2",
   variable: "--font-bakbak-one",
   weight: "400",
   style: "normal",
@@ -16,12 +17,12 @@ const bakbakOne = localFont({
 const garet = localFont({
   src: [
     {
-      path: "./fonts/garet/Garet-Book.ttf",
+      path: "./fonts/garet/Garet-Book.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "./fonts/garet/Garet-Heavy.ttf",
+      path: "./fonts/garet/Garet-Heavy.woff2",
       weight: "800",
       style: "normal",
     },
@@ -30,7 +31,7 @@ const garet = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://weltriq.in"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "WELTRIQ | Kerala's Trusted Roofing Solutions Partner",
     template: "%s | WELTRIQ Roofing Solutions",
@@ -60,43 +61,6 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  alternates: {
-    canonical: "/",
-  },
-  icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/icon.png", sizes: "512x512", type: "image/png" },
-      { url: "/images/logo/weltriq-logo.png", sizes: "512x512", type: "image/png" },
-    ],
-    apple: [
-      { url: "/apple-icon.png", sizes: "512x512", type: "image/png" },
-    ],
-    shortcut: "/favicon.ico",
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    url: "https://weltriq.in",
-    siteName: "WELTRIQ Roofing Solutions",
-    title: "WELTRIQ | Kerala's Trusted Roofing Solutions Partner",
-    description:
-      "Professionally managed roofing across Kerala with single-point accountability, transparent pricing, and guaranteed 24-hr site inspection.",
-    images: [
-      {
-        url: "/images/logo/weltriq-logo.png",
-        width: 1200,
-        height: 630,
-        alt: "WELTRIQ Architectural Roofing Solutions Kerala",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "WELTRIQ | Kerala's Trusted Roofing Solutions Partner",
-    description: "Professionally managed roofing across Kerala from planning to handover.",
-    images: ["/images/logo/weltriq-logo.png"],
-  },
   robots: {
     index: true,
     follow: true,
@@ -114,10 +78,11 @@ const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "RoofingContractor",
   "name": "WELTRIQ Roofing Solutions",
-  "image": "https://weltriq.in/images/logo/weltriq-logo.png",
-  "logo": "https://weltriq.in/logo/weltriq-logo.svg",
-  "@id": "https://weltriq.in",
-  "url": "https://weltriq.in",
+  "alternateName": "WELTRIQ",
+  "image": LOGO,
+  "logo": LOGO,
+  "@id": BUSINESS_ID,
+  "url": SITE_URL + "/",
   "telephone": ["+918136983928", "+919747506015"],
   "email": "weltriq@gmail.com",
   "priceRange": "₹₹",
@@ -138,7 +103,7 @@ const localBusinessSchema = {
     {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "09:00",
+      "opens": "08:30",
       "closes": "18:30",
     },
   ],
