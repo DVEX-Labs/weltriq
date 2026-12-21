@@ -45,7 +45,7 @@ export default function HomePage() {
               Quality Workmanship. <br /> Professional Execution.
             </h2>
             <p className="text-lg text-brand-navy/80 text-balance mx-auto">
-              Professionally managed roofing, with one accountable partner from planning to completion.
+                WELTRIQ Roofing Solutions in Palakkad manages roofing projects across Kerala, from planning to installation.
             </p>
           </div>
         </Container>

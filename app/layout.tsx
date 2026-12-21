@@ -1,5 +1,6 @@
 import { ContactProvider } from "@/data/contact";
 import { readCompanyInfo } from "@/lib/company/db";
+import { publicMap } from "@/lib/company/public-map";
 import { BUSINESS_ID, LOGO, SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -100,7 +101,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const info = await readCompanyInfo();
+  const info = publicMap(await readCompanyInfo());
   const hours = /^Mon\s*[–-]\s*Sat:\s*(\d{1,2}):(\d{2})\s*(AM|PM)\s*[–-]\s*(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(info.workingHours);
   const time = (hour: string, minute: string, period: string) =>
     String(Number(hour) % 12 + (period.toUpperCase() === "PM" ? 12 : 0)).padStart(2, "0") + ":" + minute;
