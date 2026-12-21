@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://www.weltriq.in";
+export const SOCIAL_PROFILES = {
+  Instagram: "https://www.instagram.com/weltriq/",
+  LinkedIn: "https://www.linkedin.com/company/weltriq-roofing-solutions/",
+} as const;
 export const BUSINESS_ID = SITE_URL + "/#business";
 export const LOGO = SITE_URL + "/images/logo/weltriq-logo.png";
 export const PREVIEW = {

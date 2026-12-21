@@ -4,6 +4,24 @@ import Link from "next/link";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { useContactInfo } from "@/data/contact";
+import { SOCIAL_PROFILES } from "@/lib/seo";
+
+const socialIcons = {
+  Instagram: (
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <rect x="2" y="2" width="20" height="20" rx="6" />
+      <circle cx="12" cy="12" r="4.5" />
+      <circle cx="18" cy="6" r="1.25" fill="currentColor" stroke="none" />
+    </svg>
+  ),
+  LinkedIn: (
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <rect x="2" y="2" width="20" height="20" rx="3" fill="none" stroke="currentColor" strokeWidth="2" />
+      <circle cx="7" cy="7" r="1.5" />
+      <path d="M5.65 10h2.7v8.5h-2.7zM10 10h2.6v1.15a3.1 3.1 0 0 1 2.8-1.4c2.4 0 3.3 1.55 3.3 4v4.75H16V14c0-1.3-.4-1.95-1.5-1.95s-1.8.8-1.8 2.15v4.3H10z" />
+    </svg>
+  ),
+};
 
 export function Footer() {
   const contactInfo = useContactInfo();
@@ -29,6 +47,20 @@ export function Footer() {
             <p className="text-sm text-brand-white/60 max-w-sm leading-relaxed font-sans">
               Professionally managed roofing across Kerala. One accountable partner from planning to handover.
             </p>
+            <div className="flex gap-1 -ml-2">
+              {(Object.keys(SOCIAL_PROFILES) as Array<keyof typeof SOCIAL_PROFILES>).map((platform) => (
+                <a
+                  key={platform}
+                  href={SOCIAL_PROFILES[platform]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`WELTRIQ on ${platform} (opens in a new tab)`}
+                  className="inline-flex size-10 items-center justify-center rounded-md text-brand-white/75 transition-colors hover:text-brand-yellow focus-visible:ring-2 focus-visible:ring-brand-yellow"
+                >
+                  {socialIcons[platform]}
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Navigation */}

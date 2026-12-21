@@ -1,7 +1,7 @@
 import { ContactProvider } from "@/data/contact";
 import { readCompanyInfo } from "@/lib/company/db";
 import { publicMap } from "@/lib/company/public-map";
-import { BUSINESS_ID, LOGO, SITE_URL } from "@/lib/seo";
+import { BUSINESS_ID, LOGO, SITE_URL, SOCIAL_PROFILES } from "@/lib/seo";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -82,6 +82,7 @@ const localBusinessSchema = {
   "@type": "RoofingContractor",
   "name": "WELTRIQ Roofing Solutions",
   "alternateName": "WELTRIQ",
+  "sameAs": Object.values(SOCIAL_PROFILES),
   "image": LOGO,
   "logo": LOGO,
   "@id": BUSINESS_ID,
