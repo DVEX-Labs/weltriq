@@ -204,8 +204,7 @@ export function ContactDirectInfo() {
               {/* Top Accent Gradient Bar */}
               <div className="h-1 w-full bg-gradient-to-r from-brand-yellow via-amber-400 to-brand-navy shrink-0" />
 
-              {/* Floating Top Left Location Badge */}
-              <div className="absolute top-4 left-4 z-10 flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-brand-navy/90 text-white text-[11px] font-display uppercase tracking-wider border border-white/15 shadow-xl backdrop-blur-md pointer-events-none">
+              <div className="flex items-center gap-2 px-4 py-3 bg-brand-navy text-white text-[11px] font-display uppercase tracking-wider">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>Palakkad Head Office &amp; Yard</span>
               </div>
@@ -216,9 +215,6 @@ export function ContactDirectInfo() {
                   src={mapEmbedUrl}
                   title="WELTRIQ Roofing Solutions Office Map"
                   className="absolute inset-0 w-full h-full border-0 select-none"
-                  style={{
-                    filter: "invert(90%) hue-rotate(180deg) contrast(95%) brightness(95%)",
-                  }}
                   loading="lazy"
                   allowFullScreen
                   referrerPolicy="no-referrer-when-downgrade"

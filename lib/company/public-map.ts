@@ -12,8 +12,8 @@ export function publicMap(info: CompanyInfo): CompanyInfo {
   return {
     ...info,
     mapDirectionsUrl: profile,
-    mapEmbedUrl: !info.mapEmbedUrl || oldAreaMap
-      ? "https://maps.google.com/maps?q=10.7783764,76.62646&z=17&output=embed"
+    mapEmbedUrl: !info.mapEmbedUrl || oldAreaMap || info.mapEmbedUrl === "https://maps.google.com/maps?q=10.7783764,76.62646&z=17&output=embed"
+      ? "https://maps.google.com/maps?cid=11906819979925507662&z=18&output=embed"
       : info.mapEmbedUrl,
   };
 }
