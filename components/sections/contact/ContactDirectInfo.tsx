@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -11,22 +13,13 @@ import {
   Navigation,
   ExternalLink,
 } from "lucide-react";
-import { contactInfo } from "@/data/contact";
+import { useContactInfo } from "@/data/contact";
 
 export function ContactDirectInfo() {
-  const autoQuery = encodeURIComponent(
-    contactInfo.address
-      ? `WELTRIQ Roofing Solutions, ${contactInfo.address}`
-      : "WELTRIQ Roofing Palakkad Kerala"
-  );
-
-  const mapEmbedUrl =
-    contactInfo.mapEmbedUrl ||
-    `https://maps.google.com/maps?q=${autoQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
-
-  const directionsUrl =
-    contactInfo.mapDirectionsUrl ||
-    "https://maps.google.com/?q=Weltriq+Roofing+Palakkad+Kerala";
+  const contactInfo = useContactInfo();
+  const query = encodeURIComponent(contactInfo.address);
+  const mapEmbedUrl = contactInfo.mapEmbedUrl || `https://maps.google.com/maps?q=${query}&z=17&output=embed`;
+  const directionsUrl = contactInfo.mapDirectionsUrl || `https://www.google.com/maps/dir/?api=1&destination=${query}`;
 
   return (
     <Section className="bg-brand-island-spice border-b border-brand-navy/10 py-16 md:py-20 lg:py-24 relative overflow-hidden">
@@ -114,7 +107,7 @@ export function ContactDirectInfo() {
                       )}
                     </div>
                     <div className="text-xs text-brand-navy/70 leading-relaxed font-sans mt-1 space-y-0.5">
-                      <p className="whitespace-nowrap">{contactInfo.workingHours}</p>
+                      <p>{contactInfo.workingHours}</p>
                       <p className="text-brand-navy/60">Direct engineer consultation</p>
                     </div>
                   </div>

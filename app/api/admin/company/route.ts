@@ -26,14 +26,20 @@ export async function PUT(request: NextRequest) {
   try {
     const body = (await request.json()) as Partial<CompanyInfo>;
 
-    if (!body.phone?.trim() && !body.whatsapp?.trim()) {
+    const current = await readCompanyInfo();
+    if (body.mapEmbedUrl?.trim() && !/^https:\/\/(www\.|maps\.)?google\.com\/maps\/embed\?/i.test(body.mapEmbedUrl.trim())) {
+      return NextResponse.json({ error: "Paste the Google Maps embed src URL only." }, { status: 400 });
+    }
+    if (body.mapDirectionsUrl?.trim() && !/^https:\/\/(maps\.app\.goo\.gl\/|goo\.gl\/maps\/|maps\.google\.com\/|(www\.)?google\.com\/maps[/?])/i.test(body.mapDirectionsUrl.trim())) {
+      return NextResponse.json({ error: "Enter a Google Maps link." }, { status: 400 });
+    }
+    if (!(body.phone ?? current.phone).trim() && !(body.whatsapp ?? current.whatsapp).trim()) {
       return NextResponse.json(
         { error: "At least one contact phone or WhatsApp number is required." },
         { status: 400 }
       );
     }
 
-    const current = await readCompanyInfo();
     const updated: CompanyInfo = {
       ...current,
       ...body,
@@ -46,7 +52,7 @@ export async function PUT(request: NextRequest) {
       whatsappDefaultMessage: body.whatsappDefaultMessage?.trim() || current.whatsappDefaultMessage,
       workingHours: body.workingHours?.trim() || current.workingHours,
       mapEmbedUrl: body.mapEmbedUrl?.trim() ?? current.mapEmbedUrl,
-      mapDirectionsUrl: body.mapDirectionsUrl?.trim() || current.mapDirectionsUrl,
+      mapDirectionsUrl: body.mapDirectionsUrl?.trim() ?? current.mapDirectionsUrl,
     };
 
     const saved = await writeCompanyInfo(updated);

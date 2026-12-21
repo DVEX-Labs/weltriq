@@ -1,3 +1,5 @@
+import { ContactProvider } from "@/data/contact";
+import { readCompanyInfo } from "@/lib/company/db";
 import { BUSINESS_ID, LOGO, SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -83,30 +85,7 @@ const localBusinessSchema = {
   "logo": LOGO,
   "@id": BUSINESS_ID,
   "url": SITE_URL + "/",
-  "telephone": ["+918136983928", "+919747506015"],
-  "email": "weltriq@gmail.com",
   "priceRange": "₹₹",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "2nd Mile, Mepparambu",
-    "addressLocality": "Palakkad",
-    "addressRegion": "Kerala",
-    "postalCode": "678006",
-    "addressCountry": "IN",
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 10.7867,
-    "longitude": 76.6548,
-  },
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "08:30",
-      "closes": "18:30",
-    },
-  ],
   "areaServed": [
     { "@type": "State", "name": "Kerala" },
     { "@type": "City", "name": "Palakkad" },
@@ -116,11 +95,36 @@ const localBusinessSchema = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const info = await readCompanyInfo();
+  const hours = /^Mon\s*[–-]\s*Sat:\s*(\d{1,2}):(\d{2})\s*(AM|PM)\s*[–-]\s*(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(info.workingHours);
+  const time = (hour: string, minute: string, period: string) =>
+    String(Number(hour) % 12 + (period.toUpperCase() === "PM" ? 12 : 0)).padStart(2, "0") + ":" + minute;
+  const schema = {
+    ...localBusinessSchema,
+    name: info.companyName,
+    telephone: [info.phone, info.phoneSecondary].filter(Boolean),
+    email: info.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: info.address,
+      addressLocality: info.city,
+      addressRegion: info.state,
+      postalCode: info.pincode,
+      addressCountry: "IN",
+    },
+    hasMap: info.mapDirectionsUrl || undefined,
+    openingHoursSpecification: hours ? [{
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: time(hours[1], hours[2], hours[3]),
+      closes: time(hours[4], hours[5], hours[6]),
+    }] : undefined,
+  };
   return (
     <html lang="en" className={`${bakbakOne.variable} ${garet.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
@@ -139,10 +143,11 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
         />
       </head>
       <body className="min-h-full flex flex-col font-sans overflow-x-clip" suppressHydrationWarning>
+        <ContactProvider value={info}>
         <SmoothScrollProvider>
           <ToastProvider>
             <InspectionModalProvider>
@@ -152,6 +157,7 @@ export default function RootLayout({
             </InspectionModalProvider>
           </ToastProvider>
         </SmoothScrollProvider>
+        </ContactProvider>
       </body>
     </html>
   );

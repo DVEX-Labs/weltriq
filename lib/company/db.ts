@@ -148,10 +148,7 @@ export async function writeCompanyInfo(info: CompanyInfo): Promise<CompanyInfo> 
   }
 
   try {
-    revalidatePath("/");
-    revalidatePath("/contact");
-    revalidatePath("/services");
-    revalidatePath("/admin/company-info");
+    revalidatePath("/", "layout");
   } catch {
     // revalidatePath might throw if called outside a request context
   }

@@ -5,22 +5,13 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Navigation, ExternalLink } from "lucide-react";
-import { contactInfo } from "@/data/contact";
+import { useContactInfo } from "@/data/contact";
 
 export function ContactMap() {
-  const autoQuery = encodeURIComponent(
-    contactInfo.address
-      ? `WELTRIQ Roofing Solutions, ${contactInfo.address}`
-      : "WELTRIQ Roofing Palakkad Kerala"
-  );
-
-  const mapEmbedUrl =
-    contactInfo.mapEmbedUrl ||
-    `https://maps.google.com/maps?q=${autoQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
-
-  const directionsUrl =
-    contactInfo.mapDirectionsUrl ||
-    "https://maps.google.com/?q=Weltriq+Roofing+Palakkad+Kerala";
+  const contactInfo = useContactInfo();
+  const query = encodeURIComponent(contactInfo.address);
+  const mapEmbedUrl = contactInfo.mapEmbedUrl || `https://maps.google.com/maps?q=${query}&z=17&output=embed`;
+  const directionsUrl = contactInfo.mapDirectionsUrl || `https://www.google.com/maps/dir/?api=1&destination=${query}`;
 
   return (
     <Section className="bg-brand-navy text-brand-white py-16 md:py-20 lg:py-24 relative overflow-hidden border-t border-white/10">

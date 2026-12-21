@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useLenis } from "./SmoothScrollProvider";
 import { X, CheckCircle2, AlertCircle, Phone, MapPin, User, Clock, ShieldCheck, ArrowRight, Loader2, Wrench } from "lucide-react";
 import { FormInput, FormSelect, FormTextarea, KERALA_DISTRICTS, ROOFING_SERVICES } from "@/components/ui/FormField";
-import { contactInfo } from "@/data/contact";
+import { useContactInfo } from "@/data/contact";
 import { useToast } from "@/components/providers/ToastProvider";
 
 interface InspectionModalContextType {
@@ -25,6 +25,7 @@ export function useInspectionModal() {
 }
 
 export function InspectionModalProvider({ children }: { children: React.ReactNode }) {
+  const contactInfo = useContactInfo();
   const toast = useToast();
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);

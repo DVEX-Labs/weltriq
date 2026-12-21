@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { contactInfo } from "@/data/contact";
+import { useContactInfo } from "@/data/contact";
 
 export function WhatsAppIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
@@ -19,6 +19,7 @@ export function WhatsAppIcon({ className = "w-5 h-5" }: { className?: string }) 
 }
 
 export function WhatsAppButton() {
+  const contactInfo = useContactInfo();
   const [isHovered, setIsHovered] = useState(false);
   const phoneNumber = contactInfo.whatsappNumber || "918136983928";
   const defaultMessage = encodeURIComponent(

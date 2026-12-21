@@ -26,10 +26,11 @@ import {
   KERALA_DISTRICTS,
   ROOFING_SERVICES,
 } from "@/components/ui/FormField";
-import { contactInfo } from "@/data/contact";
+import { useContactInfo } from "@/data/contact";
 import { useToast } from "@/components/providers/ToastProvider";
 
 export function ContactEnquiry() {
+  const contactInfo = useContactInfo();
   const toast = useToast();
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);

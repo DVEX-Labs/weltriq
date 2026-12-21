@@ -19,7 +19,7 @@ import { BlogHeading } from "@/lib/blog/config";
 import { useInspectionModal } from "@/components/providers/InspectionModalProvider";
 import { useToast } from "@/components/providers/ToastProvider";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppButton";
-import { contactInfo } from "@/data/contact";
+import { useContactInfo } from "@/data/contact";
 
 interface ShareControlsProps {
   articleTitle: string;
@@ -168,6 +168,7 @@ export function BlogSidebarActions({
   articleUrl,
   mode = "sidebar",
 }: BlogSidebarActionsProps) {
+  const contactInfo = useContactInfo();
   const { openModal } = useInspectionModal();
   const [activeId, setActiveId] = useState<string>(headings[0]?.id || "");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -368,6 +369,7 @@ export function BlogBottomCta({
   articleCategory,
   articleUrl,
 }: BlogBottomCtaProps) {
+  const contactInfo = useContactInfo();
   const { openModal } = useInspectionModal();
 
   const whatsappConsultUrl = `https://wa.me/${contactInfo.whatsappNumber || "918136983928"}?text=${encodeURIComponent(

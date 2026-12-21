@@ -1,9 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
-import { contactInfo } from "@/data/contact";
+import { useContactInfo } from "@/data/contact";
 
 export function Footer() {
+  const contactInfo = useContactInfo();
   return (
     <footer className="bg-brand-navy text-brand-white border-t border-brand-white/10">
       <Container className="py-14 md:py-16">
@@ -105,6 +108,7 @@ export function Footer() {
               <li className="text-brand-white/50 leading-relaxed">
                 {contactInfo.address}
               </li>
+              <li>{contactInfo.workingHours}</li>
               <li>
                 <a href={`tel:${contactInfo.phone.replace(/\s+/g, '')}`} className="hover:text-brand-white transition-colors">
                   {contactInfo.phone}

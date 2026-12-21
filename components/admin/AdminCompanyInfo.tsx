@@ -55,9 +55,9 @@ export function AdminCompanyInfo() {
     whatsapp: "+91 81369 83928",
     whatsappNumber: "918136983928",
     whatsappDefaultMessage: "Hello WELTRIQ Team, I would like to enquire about your roofing solutions.",
-    workingHours: "Mon – Sat: 8:30 AM – 6:30 PM",
+    workingHours: "Mon – Sat: 9:30 AM – 6:30 PM",
     mapEmbedUrl: "",
-    mapDirectionsUrl: "https://maps.google.com/?q=Weltriq+Roofing+Palakkad+Kerala",
+    mapDirectionsUrl: "",
     website: "www.weltriq.in",
   });
   const [originalForm, setOriginalForm] = useState<CompanyInfo | null>(null);
@@ -72,13 +72,11 @@ export function AdminCompanyInfo() {
       try {
         setLoading(true);
         const res = await fetch("/api/admin/company");
-        if (res.ok) {
-          const data = await res.json();
-          if (data.info) {
-            setForm(data.info);
-            setOriginalForm(data.info);
-          }
-        }
+        if (!res.ok) throw new Error("Company information unavailable");
+        const data = await res.json();
+        if (!data.info) throw new Error("Missing company information");
+        setForm(data.info);
+        setOriginalForm(data.info);
       } catch (err) {
         console.error("Failed to load company info:", err);
         const msg = "Could not fetch company info. Please refresh.";
@@ -124,7 +122,7 @@ export function AdminCompanyInfo() {
       const res = await fetch("/api/admin/company", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ [key]: form[key] }),
       });
 
       const data = await res.json().catch(() => null);
@@ -137,7 +135,7 @@ export function AdminCompanyInfo() {
       }
 
       if (data?.info) {
-        setForm(data.info);
+        setForm(prev => ({ ...prev, [key]: data.info[key] }));
         setOriginalForm(data.info);
       }
 
@@ -409,7 +407,7 @@ export function AdminCompanyInfo() {
                 fieldKey: "workingHours",
                 label: "Business & Consultation Hours",
                 icon: Clock,
-                placeholder: "Mon – Sat: 8:30 AM – 6:30 PM",
+                placeholder: "Mon – Sat: 9:30 AM – 6:30 PM",
                 helperText: "Shown on the Contact page cards and site footer.",
               })}
             </div>
@@ -551,6 +549,14 @@ export function AdminCompanyInfo() {
                 helperText: "Direct Google Maps link from your phone or browser. Powers 'Get Directions' across the website.",
               })}
 
+              {renderField({
+                fieldKey: "mapEmbedUrl",
+                label: "Google Maps embed URL",
+                type: "url",
+                placeholder: "https://www.google.com/maps/embed?pb=…",
+                helperText: "In Google Maps choose Share → Embed a map. Paste the iframe src URL only. Leave empty to map the saved address.",
+              })}
+
               {/* Test Navigation Link Pill (Lightweight, No Heavy Iframe) */}
               <div className="p-4 bg-blue-50/70 rounded-xl border border-blue-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
@@ -559,11 +565,11 @@ export function AdminCompanyInfo() {
                     Google Maps Navigation Link
                   </span>
                   <span className="text-xs text-blue-700 font-mono block break-all">
-                    {form.mapDirectionsUrl || "https://maps.google.com/?q=Weltriq+Roofing+Palakkad+Kerala"}
+                    {form.mapDirectionsUrl || "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(form.address)}
                   </span>
                 </div>
                 <a
-                  href={form.mapDirectionsUrl || "https://maps.google.com/?q=Weltriq+Roofing+Palakkad+Kerala"}
+                  href={form.mapDirectionsUrl || "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(form.address)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-2 rounded-xl bg-brand-navy hover:bg-[#14204A] text-white text-xs font-sans font-bold flex items-center gap-2 shrink-0 transition-colors shadow-2xs cursor-pointer"
